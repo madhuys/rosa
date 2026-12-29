@@ -19,13 +19,14 @@ export class Faces{
     return {text:part.replace(/[\uE000-\uE0FF]/g,'').replace(/\s+/g,' ').trim(),acts,words:n}}
   // seconds her voice waits, so a kiss at the start or the end of a sentence has the mouth to itself
   wait(acts,words,end){let s=0;for(const a of acts||[]){const f=this.D.faces[a.face];if(f.mouth&&(end?words>0&&a.word>=words:a.word===0))s=Math.max(s,f.sec*.8)}return s}
-  play(acts,words,T,lead){for(const a of acts||[]){const f=this.D.faces[a.face],w=T?.words||[];let t=!T||a.word===0&&lead?0:a.word>=words&&words?lead+T.dur-.1:lead+(w[Math.min(a.word,w.length-1)]?.[1]||0)-.12;const end=T&&words?lead+T.dur+.35:0;t=Math.max(0,t);this.acts.push({t0:this.T+t,sec:f.hold?Math.max(f.sec,Math.min(end-t,f.sec*3)):f.sec,mix:f.mix,move:f.move})}}
-  stop(){this.acts=[]}
+  play(acts,words,T,lead){for(const a of acts||[]){const f=this.D.faces[a.face],w=T?.words||[];let t=!T||a.word===0&&lead?0:a.word>=words&&words?lead+T.dur-.1:lead+(w[Math.min(a.word,w.length-1)]?.[1]||0)-.12;const end=T&&words?lead+T.dur+.35:0;t=Math.max(0,t);this.acts.push({t0:this.T+t,slow:!!(f.hold||f.move),sec:f.hold?Math.max(f.sec,Math.min(end-t,f.sec*3)):f.sec,mix:f.mix,move:f.move})}}
+  // what is still on her face lets go softly under the next thing; what had not begun is dropped
+  stop(){this.acts=this.acts.filter(x=>x.t0<this.T);for(const x of this.acts)x.cut??=this.T}
   // ---- sums it all up and lays it over a (her own amounts); a itself stays as it was
   put(a,dt,talking,jump){this.T+=dt;let quick=0;const want={},add=(m,k)=>{for(const n in m)want[n]=(want[n]||0)+m[n]*k};for(const f of this.D.faces)if(this.on[f.name]){add(f.mix,this.power);if(f.move){const q=jump?this.at_??f.sec*(f.look||.45):this.T%(f.sec+.8);for(const n in f.move)want[n]=(want[n]||0)+along(f.move[n],q)*this.power;quick=Math.max(quick,1)}}add(this.fine,1);
     const u=jump?1:1-Math.exp(-dt*(quick?26:9)),now=this.now;for(const n of new Set([...Object.keys(want),...Object.keys(now)])){now[n]=(now[n]||0)+((want[n]||0)-(now[n]||0))*u;if(Math.abs(now[n])<1e-3&&!want[n])delete now[n]}
-    this.busy+=((talking?1:0)-this.busy)*(jump?1:1-Math.exp(-dt*14));const m={...now};let beat=this.T;this.acts=this.acts.filter(x=>this.T<x.t0+x.sec+.5);
-    for(const x of this.acts){const q=this.T-x.t0,r=Math.min(.16,x.sec*.35),k=ease(q/r)*(1-ease((q-x.sec+r)/(r*1.6)));if(k>0&&(x.mix.TongueWag||x.mix.TongueLick))beat=q;if(k>0){for(const n in x.mix)m[n]=(m[n]||0)+x.mix[n]*k;for(const n in x.move||{})m[n]=(m[n]||0)+along(x.move[n],q)*k}}
+    this.busy+=((talking?1:0)-this.busy)*(jump?1:1-Math.exp(-dt*14));const m={...now};let beat=this.T;this.acts=this.acts.filter(x=>this.T<Math.min(x.t0+x.sec+.6,(x.cut??1e9)+.5));
+    for(const x of this.acts){const q=this.T-x.t0,r=Math.min(x.slow?.3:.16,x.sec*.35),k=ease(q/r)*(1-ease((q-x.sec+r)/(r*1.6)))*(x.cut===undefined?1:1-ease((this.T-x.cut)/.45));if(k>0&&(x.mix.TongueWag||x.mix.TongueLick))beat=q;if(k>0){for(const n in x.mix)m[n]=(m[n]||0)+x.mix[n]*k;for(const n in x.move||{})m[n]=(m[n]||0)+along(x.move[n],q)*k}}
     const o=this.out,at=this.at,own0=at.TongueTip;o.set(a);this.weep(m,dt,jump);for(let i=0;i<3;i++){const n=['HeadNod','HeadTurn','HeadTilt'][i];this.head[i]=m[n]||0;delete m[n]}let some=false;for(const n in m){some=true;break}if(!some)return o;
     // her voice may already bring that feeling: then the face only adds what is still missing, so nothing is played twice
     let felt=0;for(const n of DARK)felt+=Math.max(0,a[at[n]]||0);const spare=1-.6*clamp(felt);if(felt>.02)for(const n in m){if(this.K<=at[n]&&at[n]<own0){if(m[n]>0)m[n]=Math.max(0,Math.min(m[n],1.05-Math.max(0,a[at[n]])))*(DARK.includes(n)?spare:1)}else if(SHARED.test(n))m[n]*=spare}
