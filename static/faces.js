@@ -51,7 +51,7 @@ export class Faces{
     for(let e=0;e<2;e++){const L=this.J.lid[e];let c=0;for(let i=0;i<L.length;i++)if(o[i])c+=L[i]*o[i];if(c>1)o[at[e?'BlinkRight':'BlinkLeft']]-=c-1}
     return o}
   // ---- tears: the eyes fill, then drops run one after another, stop and start as real ones do, and dry slowly once she is done
-  weep(m,dt,jump){const c=this.cry,w=clamp(m.Tears||0),one=clamp(m.TearOne||0);delete m.Tears;delete m.TearOne;const wet=clamp(Math.max(w*1.6,one,clamp(m.WetEyes||0))),red=clamp(Math.max(w,.45*wet));delete m.WetEyes;
+  weep(m,dt,jump){const c=this.cry;c.chin=clamp((m.ChinCrumple||0)+.4*this.busy*Math.max(0,(this.out[this.at.Sad]||0)-.25));delete m.ChinCrumple;const w=clamp(m.Tears||0),one=clamp(m.TearOne||0);delete m.Tears;delete m.TearOne;const wet=clamp(Math.max(w*1.6,one,clamp(m.WetEyes||0))),red=clamp(Math.max(w,.45*wet));delete m.WetEyes;
     if(jump){c.wet=wet;c.red=red;c.at=w>.3?[.82,.55,.3,.62]:[one,0,0,0];c.on=w>.3?[1,1,1,1]:[one?1:0,0,0,0];return}
     c.wet+=(wet-c.wet)*(1-Math.exp(-dt*(wet>c.wet?2.2:.35)));c.red+=(red-c.red)*(1-Math.exp(-dt*(red>c.red?1.1:.16)));
     for(let i=0;i<4;i++){const go=w>.3||(i===0&&one>.3);if(go&&c.on[i]<=.02&&c.at[i]===0){c.due[i]+=dt;if(c.due[i]>[.25,.9,1.9,2.6][i]&&c.wet>.45){c.on[i]=1;c.at[i]=.001;c.due[i]=0}}

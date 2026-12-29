@@ -21,12 +21,12 @@ function light(){const L=rosa.J.light,key=[];L.l.forEach(([az,el,E,wide],i)=>{co
   rosa.gold.envMap=pm.fromScene(e,.02).texture;rosa.gold.envMapIntensity=1.1}
 // ---- movement: a track is n frames of shapes, feelings and turns
 const f4=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer)};
-const track=j=>{const T={...j,q:f4(j.q),w:f4(j.w),b:f4(j.body)};if(j.endq){T.endq=new Float32Array(200);T.endq.set(f4(j.endq));T.endq.set(T.w.subarray((T.n-1)*T.feelings,T.n*T.feelings),T.shapes)}return T};
+const track=j=>{const T={...j,q:f4(j.q),w:f4(j.w),b:f4(j.body),seal:j.seal?f4(j.seal):null};if(j.endq){T.endq=new Float32Array(200);T.endq.set(f4(j.endq));T.endq.set(T.w.subarray((T.n-1)*T.feelings,T.n*T.feelings),T.shapes)}return T};
 // all that can be done before her turn to speak comes
 const ready=async j=>{const T=track(j),quiet=/tongue/i.test(j.text||'');return {T,b:quiet?null:await ac.decodeAudioData(f4u(j.audio).buffer),j,quiet}}
 let still={},mode='idle',say=null,fillerPlay=null;
 function read(T,t,o,b){const n=T.n,x=t*T.fps;let i=Math.floor(x),f=x-i,k;if(T.loop){i%=n;k=(i+1)%n;const m=T.n-20;}else{i=Math.min(n-1,i);k=Math.min(n-1,i+1)}
-  const S=T.shapes,E=T.feelings,B=12;for(let c=0;c<S;c++)o[c]=T.q[i*S+c]*(1-f)+T.q[k*S+c]*f;for(let c=0;c<E;c++)o[S+c]=T.w[i*E+c]*(1-f)+T.w[k*E+c]*f;for(let c=0;c<B;c++)b[c]=T.b[i*B+c]*(1-f)+T.b[k*B+c]*f}
+  const S=T.shapes,E=T.feelings,B=12;for(let c=0;c<S;c++)o[c]=T.q[i*S+c]*(1-f)+T.q[k*S+c]*f;for(let c=0;c<E;c++)o[S+c]=T.w[i*E+c]*(1-f)+T.w[k*E+c]*f;for(let c=0;c<B;c++)b[c]=T.b[i*B+c]*(1-f)+T.b[k*B+c]*f;if(typeof rosa==='object'&&rosa)rosa.meet=T.seal?T.seal[i]*(1-f)+T.seal[k]*f:0}
 const A1=new Float32Array(200),B1=new Float32Array(12),N1=113;let hold=null;const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 // One thing always passes into the next. What she was just doing, and how fast it was moving, is carried over and dies away under the new thing: nothing stops, jumps or starts again.
 // Lips and jaw let go quickly, her feeling and her head take their time.
