@@ -28,13 +28,14 @@ export class Faces{
     const u=jump?1:1-Math.exp(-dt*(quick?26:9)),now=this.now;for(const n of new Set([...Object.keys(want),...Object.keys(now)])){now[n]=(now[n]||0)+((want[n]||0)-(now[n]||0))*u;if(Math.abs(now[n])<1e-3&&!want[n])delete now[n]}
     this.busy+=((talking?1:0)-this.busy)*(jump?1:1-Math.exp(-dt*14));const m={...now};let beat=this.T;this.acts=this.acts.filter(x=>this.T<Math.min(x.t0+x.sec+.6,(x.cut??1e9)+.5));
     for(const x of this.acts){const q=this.T-x.t0,r=Math.min(x.slow?.3:.16,x.sec*.35),k=ease(q/r)*(1-ease((q-x.sec+r)/(r*1.6)))*(x.cut===undefined?1:1-ease((this.T-x.cut)/.45));if(k>0&&(x.mix.TongueWag||x.mix.TongueLick))beat=q;if(k>0){for(const n in x.mix)m[n]=(m[n]||0)+x.mix[n]*k;for(const n in x.move||{})m[n]=(m[n]||0)+along(x.move[n],q)*k}}
-    const o=this.out,at=this.at,own0=at.TongueTip;o.set(a);this.weep(m,dt,jump);for(let i=0;i<3;i++){const n=['HeadNod','HeadTurn','HeadTilt'][i];this.head[i]=m[n]||0;delete m[n]}let some=false;for(const n in m){some=true;break}if(!some)return o;
+    const o=this.out,at=this.at,own0=at.TongueTip;o.set(a);this.weep(m,dt,jump);for(let i=0;i<3;i++){const n=['HeadNod','HeadTurn','HeadTilt'][i];this.head[i]=m[n]||0;delete m[n]}let some=false;for(const n in m){some=true;break}for(const n in this.own??={})this.own[n]=0;if(!some)return o;
     // her voice may already bring that feeling: then the face only adds what is still missing, so nothing is played twice
     let felt=0;for(const n of DARK)felt+=Math.max(0,a[at[n]]||0);const spare=1-.6*clamp(felt);if(felt>.02)for(const n in m){if(this.K<=at[n]&&at[n]<own0){if(m[n]>0)m[n]=Math.max(0,Math.min(m[n],1.05-Math.max(0,a[at[n]])))*(DARK.includes(n)?spare:1)}else if(SHARED.test(n))m[n]*=spare}
     // a face made with the mouth takes the place of her resting smile
     let mouth=0;for(const n in m)if(BUSY.test(n)||/^(Tongue|Frown)/.test(n))mouth=Math.max(mouth,Math.min(1,Math.abs(m[n])));const calm=clamp(m.Calm||0);mouth=Math.max(mouth,calm);delete m.Calm;if(calm)for(const s of ['Left','Right'])m['Frown'+s]=(m['Frown'+s]||0)+.42*calm*(1-clamp(2*(m['Smile'+s]||0)))*(1-this.busy);   // her mouth rests a little turned up: a calm one is level
     if(mouth){const r=1-.9*mouth*(1-this.busy);for(let i=this.K;i<own0;i++)o[i]*=r}
     // while she speaks her words own the lips and the jaw
+    for(const n in m)if(n.startsWith('Fix'))this.own[n]=m[n];   // how much of each face is on, before her words take the mouth: its folds stay its own
     for(const n in m)if(this.busy>.01){if(BUSY.test(n))m[n]*=1-.8*this.busy;else if(LIPS.test(n))m[n]*=1-.45*this.busy;else if(/^Tongue/.test(n))m[n]*=1-this.busy}
     // the tongue needs the mouth to itself, and her eyes stay on you while it is out
     const own=at.TongueTip,his=clamp(a[own]+a[own+1]+a[own+2]+a[own+3]+a[own+4]),lk=clamp(m.TongueLick||0),up=clamp(m.TongueUp||0)*(1-lk),tg=clamp(m.Tongue||0)*(1-up)*(1-lk),out=clamp(tg+up+lk+his),not=1-out;
