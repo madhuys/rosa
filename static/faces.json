@@ -70,27 +70,479 @@
    }
   },
   {
+   "name": "Eye roll",
+   "tag": "rolls her eyes",
+   "words": "roll(s|ed|ing)?( her)? eyes|eye.?roll",
+   "sec": 1.75,
+   "mouth": false,
+   "mix": {
+    "Calm": 1,
+    "Sad": 0.12,
+    "PressLips": 0.3,
+    "FrownLeft": 0.95,
+    "FrownRight": 0.95
+   },
+   "move": {
+    "LookSide": [
+     [
+      0,
+      0
+     ],
+     [
+      0.24,
+      -0.85
+     ],
+     [
+      0.5,
+      -0.75
+     ],
+     [
+      0.85,
+      0.1
+     ],
+     [
+      1.12,
+      0.8
+     ],
+     [
+      1.32,
+      0.65
+     ],
+     [
+      1.6,
+      0
+     ]
+    ],
+    "LookHigh": [
+     [
+      0,
+      0
+     ],
+     [
+      0.24,
+      0.35
+     ],
+     [
+      0.52,
+      1.75
+     ],
+     [
+      0.88,
+      1.95
+     ],
+     [
+      1.12,
+      1.0
+     ],
+     [
+      1.32,
+      -0.35
+     ],
+     [
+      1.62,
+      0
+     ]
+    ],
+    "BrowLiftLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      0.5
+     ],
+     [
+      0.95,
+      0.55
+     ],
+     [
+      1.4,
+      0
+     ]
+    ],
+    "BrowLiftRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      0.5
+     ],
+     [
+      0.95,
+      0.55
+     ],
+     [
+      1.4,
+      0
+     ]
+    ],
+    "EyeLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      1.05,
+      0
+     ],
+     [
+      1.3,
+      0.42
+     ],
+     [
+      1.65,
+      0
+     ]
+    ],
+    "EyeRight": [
+     [
+      0,
+      0
+     ],
+     [
+      1.05,
+      0
+     ],
+     [
+      1.3,
+      0.42
+     ],
+     [
+      1.65,
+      0
+     ]
+    ],
+    "DimpleRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.7
+     ],
+     [
+      1.4,
+      0.7
+     ],
+     [
+      1.75,
+      0
+     ]
+    ],
+    "HeadTurn": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      -3
+     ],
+     [
+      1.1,
+      4
+     ],
+     [
+      1.75,
+      0
+     ]
+    ],
+    "HeadNod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.75,
+      -4
+     ],
+     [
+      1.4,
+      1.5
+     ],
+     [
+      1.75,
+      0
+     ]
+    ],
+    "HeadTilt": [
+     [
+      0,
+      0
+     ],
+     [
+      0.9,
+      3
+     ],
+     [
+      1.75,
+      0
+     ]
+    ]
+   },
+   "look": 0.45
+  },
+  {
+   "name": "Nose scrunch",
+   "tag": "scrunches her nose",
+   "words": "(scrunch|wrinkle|crinkle)(s|es)?( up)?( her)? nose|nose.?(scrunch|wrinkle)",
+   "sec": 1.5,
+   "mouth": false,
+   "mix": {
+    "NoseWrinkleLeft": 1.0,
+    "NoseWrinkleRight": 1.0,
+    "CheekUpLeft": 0.45,
+    "CheekUpRight": 0.45,
+    "SquintLeft": 0.4,
+    "SquintRight": 0.4,
+    "UpperLipUpLeft": 0.12,
+    "UpperLipUpRight": 0.12,
+    "BrowInLeft": 0.45,
+    "BrowInRight": 0.45,
+    "SmileLeft": 0.25,
+    "SmileRight": 0.25,
+    "browInnerUp": 0.35,
+    "HeadNod": 2
+   }
+  },
+  {
+   "name": "Both brows wriggle",
+   "tag": "wriggles her eyebrows",
+   "words": "(wriggle|wiggle|waggle|bounce)(s)?( her| both)*( eye)?.?brows$",
+   "sec": 1.6,
+   "mouth": false,
+   "mix": {
+    "SquintLeft": 0.18,
+    "SquintRight": 0.18,
+    "SmileLeft": 0.12,
+    "SmileRight": 0.12
+   },
+   "move": {
+    "BrowLiftLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.16,
+      1.15
+     ],
+     [
+      0.34,
+      0.1
+     ],
+     [
+      0.52,
+      1.15
+     ],
+     [
+      0.7,
+      0.1
+     ],
+     [
+      0.88,
+      1.15
+     ],
+     [
+      1.12,
+      1.0
+     ],
+     [
+      1.5,
+      0
+     ]
+    ],
+    "BrowLiftRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.16,
+      1.15
+     ],
+     [
+      0.34,
+      0.1
+     ],
+     [
+      0.52,
+      1.15
+     ],
+     [
+      0.7,
+      0.1
+     ],
+     [
+      0.88,
+      1.15
+     ],
+     [
+      1.12,
+      1.0
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "look": 0.1
+  },
+  {
+   "name": "One brow wriggles",
+   "tag": "wriggles one eyebrow",
+   "words": "(wriggle|wiggle|waggle|bounce)s? (one|an|her) (eye)?.?brow$",
+   "sec": 1.6,
+   "mouth": false,
+   "mix": {
+    "SquintRight": 0.35,
+    "browDownRight": 0.35
+   },
+   "move": {
+    "BrowLiftLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.16,
+      1.15
+     ],
+     [
+      0.34,
+      0.15
+     ],
+     [
+      0.52,
+      1.15
+     ],
+     [
+      0.7,
+      0.15
+     ],
+     [
+      0.88,
+      1.15
+     ],
+     [
+      1.15,
+      1.0
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "look": 0.1
+  },
+  {
+   "name": "Brows one by one",
+   "tag": "wriggles her eyebrows one by one",
+   "words": "brows? .*(one by one|in turn|one after|alternat)",
+   "sec": 1.8,
+   "mouth": false,
+   "mix": {},
+   "move": {
+    "BrowLiftLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      1.15
+     ],
+     [
+      0.42,
+      0
+     ],
+     [
+      0.64,
+      0
+     ],
+     [
+      0.86,
+      1.15
+     ],
+     [
+      1.08,
+      0
+     ]
+    ],
+    "BrowLiftRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      0
+     ],
+     [
+      0.42,
+      1.15
+     ],
+     [
+      0.64,
+      0
+     ],
+     [
+      0.86,
+      0
+     ],
+     [
+      1.08,
+      1.15
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "look": 0.11
+  },
+  {
    "name": "Brows up",
    "tag": "raises eyebrows",
    "words": "(raise|lift)s?( her)?( both)? (eye)?brows|brows up",
    "sec": 1.4,
    "mouth": false,
    "mix": {
-    "browInnerUp": 0.9,
-    "browOuterUpLeft": 0.9,
-    "browOuterUpRight": 0.9
+    "BrowLiftLeft": 0.95,
+    "BrowLiftRight": 0.95,
+    "WideLeft": 0.2,
+    "WideRight": 0.2
+   }
+  },
+  {
+   "name": "Other brow up",
+   "tag": "raises the other eyebrow",
+   "words": "(raise|lift|cock|arch)(s|es)? (the|her) (other|right) (eye)?brow|other (eye)?brow",
+   "sec": 1.6,
+   "mouth": false,
+   "mix": {
+    "BrowLiftRight": 1.1,
+    "browDownLeft": 0.6,
+    "SquintLeft": 0.3
    }
   },
   {
    "name": "One brow up",
    "tag": "raises one eyebrow",
-   "words": "(raise|lift|cock|arch)(s|es)? (one|an|her) (eye)?brow$|one brow",
+   "words": "(raise|lift|cock|arch)(s|es)? (one|an|her|her left) (eye)?brow$|one (eye)?brow",
    "sec": 1.6,
    "mouth": false,
    "mix": {
-    "browOuterUpLeft": 1,
-    "browDownRight": 0.5,
-    "SquintRight": 0.2
+    "BrowLiftLeft": 1.1,
+    "browDownRight": 0.6,
+    "SquintRight": 0.3
    }
   },
   {
@@ -139,20 +591,856 @@
    "name": "Sad",
    "tag": "sad face",
    "words": "sad face|looks sad",
-   "sec": 1.8,
+   "sec": 2.4,
    "mouth": true,
    "mix": {
     "Sad": 0.7,
-    "browInnerUp": 0.7,
-    "FrownLeft": 0.6,
-    "FrownRight": 0.6,
-    "ChinUp": 0.35
-   }
+    "browInnerUp": 0.5,
+    "BrowInLeft": 0.35,
+    "BrowInRight": 0.35,
+    "FrownLeft": 0.75,
+    "FrownRight": 0.75,
+    "Calm": 1,
+    "ChinUp": 0.35,
+    "EyeLeft": 0.14,
+    "EyeRight": 0.14
+   },
+   "hold": 1,
+   "move": {
+    "LookHigh": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      -0.45
+     ],
+     [
+      1.7,
+      -0.4
+     ],
+     [
+      2.2,
+      0
+     ]
+    ],
+    "HeadNod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.9,
+      4
+     ]
+    ],
+    "HeadTilt": [
+     [
+      0,
+      0
+     ],
+     [
+      1.1,
+      3
+     ]
+    ]
+   },
+   "look": 0.9
+  },
+  {
+   "name": "Dismay",
+   "tag": "looks dismayed",
+   "words": "dismay|appall|horrified|oh no",
+   "sec": 2.2,
+   "mouth": true,
+   "mix": {
+    "BrowInLeft": 0.9,
+    "BrowInRight": 0.9,
+    "BrowLiftLeft": 0.3,
+    "BrowLiftRight": 0.3,
+    "WideLeft": 0.8,
+    "WideRight": 0.8,
+    "StretchLeft": 0.2,
+    "StretchRight": 0.2,
+    "FrownLeft": 0.75,
+    "FrownRight": 0.75,
+    "browInnerUp": 0.6,
+    "JawOpen": 0.42,
+    "RoundLips": 0.22,
+    "Calm": 1
+   },
+   "hold": 1,
+   "move": {
+    "HeadNod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      -4
+     ]
+    ],
+    "HeadTurn": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      0
+     ],
+     [
+      0.75,
+      -4
+     ],
+     [
+      1.1,
+      4
+     ],
+     [
+      1.45,
+      -3
+     ],
+     [
+      1.8,
+      0
+     ]
+    ]
+   },
+   "look": 0.2
+  },
+  {
+   "name": "Hurt",
+   "tag": "looks hurt",
+   "words": "looks? (hurt|wounded|stung)|hurt face|winces?",
+   "sec": 2.2,
+   "mouth": true,
+   "mix": {
+    "BrowInLeft": 0.6,
+    "BrowInRight": 0.6,
+    "SquintLeft": 0.3,
+    "SquintRight": 0.3,
+    "FrownLeft": 0.8,
+    "FrownRight": 0.8,
+    "Sad": 0.4,
+    "Calm": 1,
+    "browInnerUp": 0.45,
+    "ChinUp": 0.35,
+    "JawOpen": 0.05,
+    "WetEyes": 0.45
+   },
+   "hold": 1,
+   "move": {
+    "EyeLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      0.45
+     ],
+     [
+      0.35,
+      0.08
+     ],
+     [
+      0.9,
+      0.12
+     ]
+    ],
+    "EyeRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      0.45
+     ],
+     [
+      0.35,
+      0.08
+     ],
+     [
+      0.9,
+      0.12
+     ]
+    ],
+    "LookSide": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0
+     ],
+     [
+      0.75,
+      0.6
+     ],
+     [
+      1.5,
+      0.6
+     ],
+     [
+      1.8,
+      0
+     ]
+    ],
+    "LookHigh": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0
+     ],
+     [
+      0.75,
+      -0.5
+     ],
+     [
+      1.5,
+      -0.45
+     ],
+     [
+      1.8,
+      0
+     ]
+    ],
+    "HeadTurn": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      -2
+     ],
+     [
+      0.9,
+      4
+     ]
+    ],
+    "HeadNod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      -3
+     ],
+     [
+      0.9,
+      2
+     ]
+    ]
+   },
+   "look": 0.5
+  },
+  {
+   "name": "Tears up",
+   "tag": "tears up",
+   "words": "tears? up|eyes? (well|water|fill)|teary|wet eyes|(fight|hold)s?( back)?( her)? tears",
+   "sec": 2.6,
+   "mouth": false,
+   "mix": {
+    "WetEyes": 1,
+    "Calm": 1,
+    "Sad": 0.35,
+    "browInnerUp": 0.35,
+    "BrowInLeft": 0.4,
+    "BrowInRight": 0.4,
+    "SquintLeft": 0.3,
+    "SquintRight": 0.3,
+    "FrownLeft": 0.7,
+    "FrownRight": 0.7,
+    "ChinUp": 0.3
+   },
+   "hold": 1,
+   "move": {
+    "LookHigh": [
+     [
+      0,
+      0
+     ],
+     [
+      0.9,
+      0
+     ],
+     [
+      1.2,
+      0.55
+     ],
+     [
+      2.0,
+      0.5
+     ],
+     [
+      2.4,
+      0
+     ]
+    ]
+   },
+   "look": 0.3
+  },
+  {
+   "name": "One tear",
+   "tag": "sheds a tear",
+   "words": "(single|one|a) tear|sheds?",
+   "sec": 3.4,
+   "mouth": false,
+   "mix": {
+    "TearOne": 1,
+    "Calm": 1,
+    "Sad": 0.35,
+    "browInnerUp": 0.3,
+    "BrowInLeft": 0.3,
+    "BrowInRight": 0.3,
+    "FrownLeft": 0.65,
+    "FrownRight": 0.65
+   },
+   "hold": 1
+  },
+  {
+   "name": "Crying",
+   "tag": "cries",
+   "words": "^cr(y|ies|ying)$|weep|tears (run|roll|stream|fall|down)|bursts? into tears|sobs?$",
+   "sec": 4,
+   "mouth": true,
+   "mix": {
+    "Tears": 1,
+    "Calm": 1,
+    "Sad": 0.8,
+    "browInnerUp": 0.45,
+    "BrowInLeft": 0.45,
+    "BrowInRight": 0.45,
+    "SquintLeft": 0.45,
+    "SquintRight": 0.45,
+    "CheekUpLeft": 0.3,
+    "CheekUpRight": 0.3,
+    "FrownLeft": 1.1,
+    "FrownRight": 1.1,
+    "StretchLeft": 0.3,
+    "StretchRight": 0.3,
+    "LowerLipDownLeft": 0.1,
+    "LowerLipDownRight": 0.1,
+    "ChinUp": 0.5
+   },
+   "hold": 1,
+   "move": {
+    "HeadNod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.8,
+      5
+     ]
+    ],
+    "JawOpen": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.14
+     ],
+     [
+      0.8,
+      0.05
+     ],
+     [
+      1.1,
+      0.16
+     ],
+     [
+      1.5,
+      0.05
+     ],
+     [
+      1.9,
+      0.14
+     ],
+     [
+      2.4,
+      0.05
+     ]
+    ]
+   },
+   "look": 0.3
+  },
+  {
+   "name": "Chin trembles",
+   "tag": "chin trembles",
+   "words": "chin.*(trembl|quiver|wobbl)|(trembl|quiver|wobbl).*(chin|lip)|lip.*(trembl|quiver)",
+   "sec": 1.8,
+   "mouth": true,
+   "mix": {
+    "Calm": 1,
+    "LowerLipOut": 0.3,
+    "browInnerUp": 0.5,
+    "BrowInLeft": 0.4,
+    "BrowInRight": 0.4,
+    "FrownLeft": 0.4,
+    "FrownRight": 0.4,
+    "PressLips": 0.2,
+    "WetEyes": 0.7
+   },
+   "move": {
+    "ChinUp": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.1,
+      0.95
+     ],
+     [
+      0.19,
+      0.45
+     ],
+     [
+      0.28,
+      0.95
+     ],
+     [
+      0.37,
+      0.45
+     ],
+     [
+      0.46,
+      0.95
+     ],
+     [
+      0.55,
+      0.45
+     ],
+     [
+      0.64,
+      0.95
+     ],
+     [
+      0.73,
+      0.45
+     ],
+     [
+      0.82,
+      0.95
+     ],
+     [
+      0.91,
+      0.45
+     ],
+     [
+      1.0,
+      0.95
+     ],
+     [
+      1.09,
+      0.45
+     ],
+     [
+      1.18,
+      0.95
+     ],
+     [
+      1.27,
+      0.45
+     ],
+     [
+      1.36,
+      0.95
+     ],
+     [
+      1.45,
+      0.45
+     ],
+     [
+      1.54,
+      0.95
+     ],
+     [
+      1.63,
+      0.45
+     ]
+    ]
+   },
+   "look": 0.1
+  },
+  {
+   "name": "Doubt",
+   "tag": "looks doubtful",
+   "words": "doubt|skeptical|sceptical|unconvinced|not sure",
+   "sec": 2,
+   "mouth": true,
+   "mix": {
+    "BrowLiftLeft": 0.8,
+    "browDownRight": 0.75,
+    "SquintRight": 0.45,
+    "SquintLeft": 0.15,
+    "MouthSide": 0.45,
+    "PressLips": 0.5,
+    "ChinUp": 0.35,
+    "FrownRight": 0.4,
+    "FrownLeft": 0.2,
+    "Calm": 0.9
+   },
+   "hold": 1,
+   "move": {
+    "HeadTilt": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      6
+     ]
+    ],
+    "HeadTurn": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      5
+     ]
+    ],
+    "LookSide": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      -0.3
+     ]
+    ]
+   },
+   "look": 0.5
+  },
+  {
+   "name": "Contempt",
+   "tag": "looks contemptuous",
+   "words": "contempt|scorn|disdain|sneers?|looks? down (on|her nose)",
+   "sec": 2,
+   "mouth": true,
+   "mix": {
+    "SmileLeft": 0.12,
+    "DimpleLeft": 1.1,
+    "UpperLipUpLeft": 0.3,
+    "NoseWrinkleLeft": 0.65,
+    "browDownLeft": 0.6,
+    "browDownRight": 0.2,
+    "Hate": 0.2,
+    "BrowLiftRight": 0.4,
+    "EyeLeft": 0.14,
+    "EyeRight": 0.14,
+    "PressLips": 0.35,
+    "FrownRight": 1,
+    "Calm": 1
+   },
+   "hold": 1,
+   "move": {
+    "HeadNod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      -6
+     ]
+    ],
+    "LookHigh": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      -0.35
+     ]
+    ],
+    "HeadTurn": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      3
+     ]
+    ]
+   },
+   "look": 0.5
+  },
+  {
+   "name": "Relief",
+   "tag": "looks relieved",
+   "words": "reliev|relief|phew|thank god",
+   "sec": 2.4,
+   "mouth": true,
+   "mix": {
+    "Calm": 0.7
+   },
+   "move": {
+    "SmileLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      1.1,
+      0
+     ],
+     [
+      1.6,
+      0.4
+     ],
+     [
+      2.1,
+      0.4
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "SmileRight": [
+     [
+      0,
+      0
+     ],
+     [
+      1.1,
+      0
+     ],
+     [
+      1.6,
+      0.4
+     ],
+     [
+      2.1,
+      0.4
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "CheekUpLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      1.1,
+      0
+     ],
+     [
+      1.6,
+      0.3
+     ],
+     [
+      2.1,
+      0.3
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "CheekUpRight": [
+     [
+      0,
+      0
+     ],
+     [
+      1.1,
+      0
+     ],
+     [
+      1.6,
+      0.3
+     ],
+     [
+      2.1,
+      0.3
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "EyeLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      1
+     ],
+     [
+      1.15,
+      1
+     ],
+     [
+      1.6,
+      0
+     ]
+    ],
+    "EyeRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      1
+     ],
+     [
+      1.15,
+      1
+     ],
+     [
+      1.6,
+      0
+     ]
+    ],
+    "browInnerUp": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.8
+     ],
+     [
+      1.1,
+      0.35
+     ],
+     [
+      1.8,
+      0
+     ]
+    ],
+    "BrowInLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.6
+     ],
+     [
+      1.2,
+      0
+     ]
+    ],
+    "BrowInRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.6
+     ],
+     [
+      1.2,
+      0
+     ]
+    ],
+    "JawOpen": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      0.02
+     ],
+     [
+      0.8,
+      0.12
+     ],
+     [
+      1.4,
+      0.02
+     ],
+     [
+      1.7,
+      0
+     ]
+    ],
+    "RoundLips": [
+     [
+      0,
+      0
+     ],
+     [
+      0.7,
+      0.35
+     ],
+     [
+      1.4,
+      0
+     ]
+    ],
+    "KissLips": [
+     [
+      0,
+      0
+     ],
+     [
+      0.7,
+      0.55
+     ],
+     [
+      1.4,
+      0
+     ]
+    ],
+    "HeadNod": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      -4
+     ],
+     [
+      1.3,
+      4
+     ],
+     [
+      2.2,
+      0
+     ]
+    ]
+   },
+   "look": 0.33
   },
   {
    "name": "Disgust",
    "tag": "looks disgusted",
-   "words": "looks? disgusted|disgusted face|gags?$|wrinkles? (her )?nose|scrunch",
+   "words": "looks? disgusted|disgusted face|gags?$",
    "sec": 1.5,
    "mouth": true,
    "mix": {
@@ -504,6 +1792,14 @@
      "browOuterUp*"
     ],
     [
+     "Whole brow up",
+     "BrowLift*"
+    ],
+    [
+     "Inner end up",
+     "BrowIn*"
+    ],
+    [
      "Brow down",
      "browDown*"
     ]
@@ -533,6 +1829,18 @@
      "Look down or up",
      "LookHigh",
      "both"
+    ],
+    [
+     "Wet",
+     "WetEyes"
+    ],
+    [
+     "Tears",
+     "Tears"
+    ],
+    [
+     "One tear",
+     "TearOne"
     ]
    ]
   },
@@ -541,7 +1849,7 @@
    "rows": [
     [
      "Nose wrinkle",
-     "noseSneer*"
+     "NoseWrinkle*"
     ],
     [
      "Nostrils wide",
