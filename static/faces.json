@@ -34,9 +34,10 @@
     "SquintRight": 0.15,
     "UpperLipUpLeft": 0.42,
     "UpperLipUpRight": 0.42,
-    "LowerLipDownLeft": 0.5,
-    "LowerLipDownRight": 0.5,
-    "JawOpen": 0.13
+    "LowerLipDownLeft": 0.7,
+    "LowerLipDownRight": 0.7,
+    "JawOpen": 0.1,
+    "FixBigSmile": 1
    }
   },
   {
@@ -60,7 +61,8 @@
     "UpperLipUpRight": 0.5,
     "LowerLipDownLeft": 0.5,
     "LowerLipDownRight": 0.5,
-    "JawOpen": 0.5
+    "JawOpen": 0.5,
+    "FixLaughing": 1
    },
    "move": {
     "JawOpen": [
@@ -644,7 +646,8 @@
     "CheeksIn": 0.2,
     "KissLips": 1.15,
     "RoundLips": 0.6,
-    "JawOpen": 0.36
+    "JawOpen": 0.36,
+    "FixSurprised": 1
    }
   },
   {
@@ -1625,7 +1628,8 @@
     "FrownRight": 0.6,
     "KissLips": 0.4,
     "ChinUp": 0.7,
-    "LowerLipIn": 0.2
+    "LowerLipIn": 0.2,
+    "FixDisgust": 1
    }
   },
   {
@@ -1649,7 +1653,8 @@
     "UpperLipUpRight": 0.1,
     "KissLips": 0.75,
     "RoundLips": 0.15,
-    "JawOpen": 0.24
+    "JawOpen": 0.62,
+    "FixWorried": 1
    }
   },
   {
@@ -1742,7 +1747,8 @@
     "StretchLeft": 0.2,
     "StretchRight": 0.2,
     "NostrilsWide": 0.6,
-    "JawOpen": 0.17
+    "JawOpen": 0.12,
+    "FixSnarl": 1
    }
   },
   {
@@ -1763,7 +1769,8 @@
     "KissLips": 0.75,
     "UpperLipOut": 0.5,
     "LowerLipOut": 0.6,
-    "ChinUp": 0.9
+    "ChinUp": 0.9,
+    "FixPout": 1
    }
   },
   {

@@ -6,7 +6,7 @@ const along=(p,t)=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t
 // feelings she says that show on the face by themselves
 const SHOWS={crying:'cries','near tears':'tears up',heartbroken:'tears up','voice breaking':'tears up','sobs quietly':'cries',sobs:'cries'};
 const DARK=['Sad','Pain','Sick','Lonely','Nervous','Angry','Hate','Disgusted','Irritated','Tired'],SHARED=/^(BrowIn|Squint|CheekUp|Frown|Stretch|ChinUp|UpperLipUp|LowerLipDown)/;
-const MARK=0xE000,TAG=/\[([^\]]*)\]/g,BUSY=/^(JawOpen|RoundLips|KissLips|PressLips|BiteLip|Clench|ChinUp|LowerLip|UpperLip|Puff|CheeksIn|JawSide|JawForward|MouthSide|Stretch)/,LIPS=/^(Smile|Dimple|Frown)/;
+const MARK=0xE000,TAG=/\[([^\]]*)\]/g,BUSY=/^(Fix|JawOpen|RoundLips|KissLips|PressLips|BiteLip|Clench|ChinUp|LowerLip|UpperLip|Puff|CheeksIn|JawSide|JawForward|MouthSide|Stretch)/,LIPS=/^(Smile|Dimple|Frown)/;
 export class Faces{
   constructor(J,D){this.J=J;this.D=D;this.K=J.shapes;this.at=Object.fromEntries(J.names.map((n,i)=>[n,i+J.shapes]));this.on={};this.fine={};this.power=1;this.now={};this.acts=[];this.busy=0;this.T=0;this.out=new Float32Array(200);this.head=[0,0,0];this.cry={wet:0,red:0,at:[0,0,0,0],on:[0,0,0,0],due:[0,0,0,0]};
     // "winks the other eye" before "winks", "tongue to the nose" before "tongue"
