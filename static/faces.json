@@ -528,6 +528,7 @@
    "sec": 1.6,
    "mouth": false,
    "mix": {
+    "Calm": 0.6,
     "BrowLiftRight": 1.1,
     "browDownLeft": 0.6,
     "SquintLeft": 0.3
@@ -540,6 +541,7 @@
    "sec": 1.6,
    "mouth": false,
    "mix": {
+    "Calm": 0.6,
     "BrowLiftLeft": 1.1,
     "browDownRight": 0.6,
     "SquintRight": 0.3
@@ -552,6 +554,7 @@
    "sec": 1.6,
    "mouth": false,
    "mix": {
+    "Calm": 1,
     "browDownLeft": 0.95,
     "browDownRight": 0.95,
     "SquintLeft": 0.3,
@@ -565,6 +568,7 @@
    "sec": 1.5,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "browInnerUp": 0.8,
     "browOuterUpLeft": 0.9,
     "browOuterUpRight": 0.9,
@@ -582,6 +586,7 @@
    "sec": 1.4,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "JawOpen": 1,
     "LowerLipDownLeft": 0.2,
     "LowerLipDownRight": 0.2
@@ -1003,75 +1008,75 @@
      ],
      [
       0.1,
-      0.95
+      1.15
      ],
      [
       0.19,
-      0.45
+      0.5
      ],
      [
       0.28,
-      0.95
+      1.15
      ],
      [
       0.37,
-      0.45
+      0.5
      ],
      [
       0.46,
-      0.95
+      1.15
      ],
      [
       0.55,
-      0.45
+      0.5
      ],
      [
       0.64,
-      0.95
+      1.15
      ],
      [
       0.73,
-      0.45
+      0.5
      ],
      [
       0.82,
-      0.95
+      1.15
      ],
      [
       0.91,
-      0.45
+      0.5
      ],
      [
       1.0,
-      0.95
+      1.15
      ],
      [
       1.09,
-      0.45
+      0.5
      ],
      [
       1.18,
-      0.95
+      1.15
      ],
      [
       1.27,
-      0.45
+      0.5
      ],
      [
       1.36,
-      0.95
+      1.15
      ],
      [
       1.45,
-      0.45
+      0.5
      ],
      [
       1.54,
-      0.95
+      1.15
      ],
      [
       1.63,
-      0.45
+      0.5
      ]
     ]
    },
@@ -1444,6 +1449,7 @@
    "sec": 1.5,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "Disgusted": 0.6,
     "noseSneerLeft": 0.8,
     "noseSneerRight": 0.8,
@@ -1462,6 +1468,7 @@
    "sec": 1.7,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "browInnerUp": 1,
     "Nervous": 0.5,
     "StretchLeft": 0.35,
@@ -1475,12 +1482,14 @@
    "sec": 1.1,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "KissLips": 1.15,
-    "PressLips": 0.45,
+    "CheeksIn": 0.9,
+    "ChinUp": 0.5,
+    "FrownLeft": -0.42,
+    "FrownRight": -0.42,
     "EyeLeft": 0.22,
-    "EyeRight": 0.22,
-    "PuffLeft": 0.1,
-    "PuffRight": 0.1
+    "EyeRight": 0.22
    }
   },
   {
@@ -1490,9 +1499,13 @@
    "sec": 1.5,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "PuffLeft": 1,
     "PuffRight": 1,
-    "PressLips": 0.55
+    "FrownLeft": 0.45,
+    "FrownRight": 0.45,
+    "PressLips": 0.4,
+    "KissLips": 0.5
    }
   },
   {
@@ -1502,8 +1515,10 @@
    "sec": 1.5,
    "mouth": true,
    "mix": {
-    "CheeksIn": 1,
-    "KissLips": 0.35
+    "Calm": 1,
+    "CheeksIn": 1.15,
+    "KissLips": 0.95,
+    "PressLips": 0.15
    }
   },
   {
@@ -1513,6 +1528,7 @@
    "sec": 1.4,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "Clench": 1,
     "StretchLeft": 0.7,
     "StretchRight": 0.7,
@@ -1531,6 +1547,7 @@
    "sec": 1.4,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "Clench": 0.8,
     "noseSneerLeft": 1,
     "noseSneerRight": 1,
@@ -1551,28 +1568,62 @@
    "sec": 1.7,
    "mouth": true,
    "mix": {
-    "LowerLipOut": 0.8,
-    "ChinUp": 0.6,
-    "KissLips": 0.2,
-    "FrownLeft": 0.4,
-    "FrownRight": 0.4,
-    "browInnerUp": 0.35
+    "Calm": 1,
+    "LowerLipOut": 0.95,
+    "ChinUp": 1,
+    "KissLips": 0.6,
+    "PressLips": 0.5,
+    "FrownLeft": 0.55,
+    "FrownRight": 0.55,
+    "browInnerUp": 0.45
    }
   },
   {
    "name": "Bite lip",
    "tag": "bites her lip",
    "words": "bit(e|es|ing)",
-   "sec": 1.5,
+   "sec": 1.7,
    "mouth": true,
    "mix": {
-    "BiteLip": 1.1,
-    "LowerLipIn": 0.55,
-    "JawOpen": 0.12,
-    "SmileLeft": 0.2,
-    "SmileRight": 0.2,
-    "UpperLipUpLeft": 0.55,
-    "UpperLipUpRight": 0.55
+    "Calm": 1,
+    "BiteLip": 0.7,
+    "LowerLipIn": 0.6,
+    "KissLips": 0.12,
+    "UpperLipUpLeft": 0.48,
+    "UpperLipUpRight": 0.48,
+    "SquintLeft": 0.12,
+    "SquintRight": 0.12
+   }
+  },
+  {
+   "name": "Bites one side",
+   "tag": "bites the side of her lip",
+   "words": "bit(e|es|ing).*(side|corner)",
+   "sec": 1.7,
+   "mouth": true,
+   "mix": {
+    "Calm": 0.8,
+    "BiteLip": 0.72,
+    "LowerLipIn": 0.5,
+    "MouthSide": -0.3,
+    "UpperLipUpLeft": 0.5,
+    "UpperLipUpRight": 0.1,
+    "DimpleLeft": 0.45
+   }
+  },
+  {
+   "name": "Bites upper lip",
+   "tag": "bites her upper lip",
+   "words": "bit(e|es|ing).*upper",
+   "sec": 1.7,
+   "mouth": true,
+   "mix": {
+    "Calm": 1,
+    "UpperLipIn": 1.1,
+    "LowerLipOut": 0.45,
+    "ChinUp": 0.7,
+    "PressLips": 0.45,
+    "JawForward": 0.6
    }
   },
   {
@@ -1582,6 +1633,7 @@
    "sec": 1.4,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "PressLips": 1,
     "UpperLipIn": 0.35,
     "LowerLipIn": 0.35
@@ -1594,6 +1646,7 @@
    "sec": 1.3,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "RoundLips": 0.75,
     "KissLips": 0.75,
     "JawOpen": 0.65
@@ -1623,11 +1676,148 @@
    "name": "Lick lips",
    "tag": "licks her lips",
    "words": "lick",
-   "sec": 1.9,
+   "sec": 2.0,
    "mouth": true,
    "mix": {
-    "TongueLick": 1
-   }
+    "Calm": 0.8
+   },
+   "move": {
+    "TongueTip": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.6
+     ],
+     [
+      1.05,
+      0.6
+     ],
+     [
+      1.35,
+      0
+     ]
+    ],
+    "TongueRight": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.08
+     ],
+     [
+      0.7,
+      0
+     ]
+    ],
+    "TongueLeft": [
+     [
+      0,
+      0
+     ],
+     [
+      0.7,
+      0
+     ],
+     [
+      1.05,
+      0.08
+     ],
+     [
+      1.35,
+      0
+     ]
+    ],
+    "KissLips": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.85
+     ],
+     [
+      1.2,
+      0.85
+     ],
+     [
+      1.5,
+      0
+     ]
+    ],
+    "LowerLipIn": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      0
+     ],
+     [
+      1.5,
+      0.5
+     ],
+     [
+      1.7,
+      0.4
+     ],
+     [
+      2.0,
+      0
+     ]
+    ],
+    "UpperLipIn": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      0
+     ],
+     [
+      1.5,
+      0.35
+     ],
+     [
+      1.7,
+      0.3
+     ],
+     [
+      2.0,
+      0
+     ]
+    ],
+    "PressLips": [
+     [
+      0,
+      0
+     ],
+     [
+      1.15,
+      0
+     ],
+     [
+      1.45,
+      1
+     ],
+     [
+      1.7,
+      0.8
+     ],
+     [
+      2.0,
+      0
+     ]
+    ]
+   },
+   "look": 0.35
   },
   {
    "name": "Tongue to the nose",
@@ -1714,6 +1904,7 @@
    "sec": 1.3,
    "mouth": false,
    "mix": {
+    "Calm": 0.8,
     "WideLeft": 0.9,
     "WideRight": 0.9
    }
@@ -1725,6 +1916,7 @@
    "sec": 1.6,
    "mouth": false,
    "mix": {
+    "Calm": 0.7,
     "SquintLeft": 0.9,
     "SquintRight": 0.9,
     "CheekUpLeft": 0.35,
@@ -1740,6 +1932,7 @@
    "sec": 1.4,
    "mouth": false,
    "mix": {
+    "Calm": 0.4,
     "LookSide": 0.9,
     "SquintLeft": 0.25,
     "SquintRight": 0.25
@@ -1752,6 +1945,7 @@
    "sec": 1.4,
    "mouth": false,
    "mix": {
+    "Calm": 0.5,
     "LookHigh": -0.8
    }
   },
@@ -1762,6 +1956,7 @@
    "sec": 1.2,
    "mouth": false,
    "mix": {
+    "Calm": 0.8,
     "NostrilsWide": 1,
     "noseSneerLeft": 0.2,
     "noseSneerRight": 0.2
@@ -1774,6 +1969,7 @@
    "sec": 1.4,
    "mouth": true,
    "mix": {
+    "Calm": 1,
     "JawSide": 0.8,
     "MouthSide": 0.25
    }
@@ -2116,5 +2312,267 @@
     ]
    ]
   }
- ]
+ ],
+ "feel": {
+  "Happy": {
+   "Happy": -0.6,
+   "SmileLeft": 0.55,
+   "SmileRight": 0.55,
+   "CheekUpLeft": 0.25,
+   "CheekUpRight": 0.25,
+   "DimpleLeft": 0.2,
+   "DimpleRight": 0.2
+  },
+  "Sad": {
+   "Calm": 1,
+   "FrownLeft": 0.7,
+   "FrownRight": 0.7,
+   "ChinUp": 0.35,
+   "LookHigh": -0.25
+  },
+  "Angry": {
+   "Calm": 1,
+   "PressLips": 0.55,
+   "FrownLeft": 0.4,
+   "FrownRight": 0.4,
+   "SquintLeft": 0.2,
+   "SquintRight": 0.2,
+   "ChinUp": 0.2,
+   "NostrilsWide": 0.45
+  },
+  "Silly": {
+   "Silly": -0.65,
+   "SmileLeft": 0.45,
+   "SmileRight": 0.45,
+   "CheekUpLeft": 0.2,
+   "CheekUpRight": 0.2,
+   "MouthSide": 0.45,
+   "WideLeft": 0.35,
+   "BrowLiftLeft": 0.4
+  },
+  "Disgusted": {
+   "Calm": 1,
+   "UpperLipUpLeft": 0.4,
+   "UpperLipUpRight": 0.4,
+   "noseSneerLeft": 0.7,
+   "noseSneerRight": 0.7,
+   "FrownLeft": 0.4,
+   "FrownRight": 0.4,
+   "SquintLeft": 0.25,
+   "SquintRight": 0.25
+  },
+  "Laughter": {
+   "Laughter": -0.6,
+   "JawOpen": 0.38,
+   "SmileLeft": 0.8,
+   "SmileRight": 0.8,
+   "CheekUpLeft": 0.4,
+   "CheekUpRight": 0.4,
+   "SquintLeft": 0.25,
+   "SquintRight": 0.25,
+   "UpperLipUpLeft": 0.4,
+   "UpperLipUpRight": 0.4
+  },
+  "Pouty": {
+   "Calm": 1,
+   "LowerLipOut": 0.8,
+   "ChinUp": 0.8,
+   "KissLips": 0.4,
+   "PressLips": 0.4,
+   "FrownLeft": 0.5,
+   "FrownRight": 0.5
+  },
+  "Sick": {
+   "Calm": 1,
+   "FrownLeft": 0.5,
+   "FrownRight": 0.5,
+   "LowerLipDownLeft": 0.12,
+   "LowerLipDownRight": 0.12,
+   "CheeksIn": 0.25,
+   "JawOpen": 0.05,
+   "EyeLeft": 0.18,
+   "EyeRight": 0.18
+  },
+  "Pain": {
+   "Calm": 1,
+   "Clench": 0.7,
+   "StretchLeft": 0.5,
+   "StretchRight": 0.5,
+   "UpperLipUpLeft": 0.45,
+   "UpperLipUpRight": 0.45,
+   "LowerLipDownLeft": 0.4,
+   "LowerLipDownRight": 0.4,
+   "NoseWrinkleLeft": 0.4,
+   "NoseWrinkleRight": 0.4,
+   "SquintLeft": 0.5,
+   "SquintRight": 0.5
+  },
+  "Dizzy": {
+   "Calm": 0.9,
+   "JawOpen": 0.07,
+   "EyeLeft": 0.28,
+   "EyeRight": 0.2,
+   "HeadTilt": 4
+  },
+  "Hate": {
+   "Calm": 1,
+   "PressLips": 0.45,
+   "noseSneerLeft": 0.6,
+   "noseSneerRight": 0.6,
+   "FrownLeft": 0.5,
+   "FrownRight": 0.5,
+   "SquintLeft": 0.3,
+   "SquintRight": 0.3,
+   "NostrilsWide": 0.4
+  },
+  "Obligated_smile": {
+   "Obligated_smile": -0.7,
+   "PressLips": 0.4,
+   "SmileLeft": 0.4,
+   "SmileRight": 0.4,
+   "StretchLeft": 0.35,
+   "StretchRight": 0.35,
+   "DimpleLeft": 0.3,
+   "DimpleRight": 0.3
+  },
+  "Nervous": {
+   "Calm": 1,
+   "PressLips": 0.4,
+   "StretchLeft": 0.45,
+   "StretchRight": 0.45,
+   "WideLeft": 0.2,
+   "WideRight": 0.2
+  },
+  "Daydreaming": {
+   "Calm": 0.5,
+   "JawOpen": 0.03,
+   "LookHigh": 0.4,
+   "LookSide": 0.3,
+   "EyeLeft": 0.08,
+   "EyeRight": 0.08,
+   "HeadTilt": 3
+  },
+  "Shy": {
+   "Shy": -0.3,
+   "SmileLeft": 0.25,
+   "SmileRight": 0.25,
+   "PressLips": 0.35,
+   "LookHigh": -0.4,
+   "HeadNod": 4,
+   "HeadTilt": 3
+  },
+  "Arrogant": {
+   "Calm": 0.7,
+   "SmileRight": 0.4,
+   "DimpleRight": 0.6,
+   "EyeLeft": 0.15,
+   "EyeRight": 0.15,
+   "HeadNod": -5
+  },
+  "Confused": {
+   "Calm": 1,
+   "MouthSide": 0.3,
+   "PressLips": 0.3,
+   "BrowLiftLeft": 0.55,
+   "browDownRight": 0.5,
+   "HeadTilt": 4
+  },
+  "Adorable": {
+   "Adorable": -0.5,
+   "SmileLeft": 0.4,
+   "SmileRight": 0.4,
+   "WideLeft": 0.2,
+   "WideRight": 0.2,
+   "LowerLipOut": 0.25,
+   "browInnerUp": 0.3,
+   "HeadTilt": 5
+  },
+  "Focused": {
+   "Calm": 1,
+   "PressLips": 0.35,
+   "SquintLeft": 0.25,
+   "SquintRight": 0.25
+  },
+  "Thinking": {
+   "Calm": 1,
+   "MouthSide": 0.35,
+   "PressLips": 0.4,
+   "LookHigh": 0.45,
+   "LookSide": 0.4
+  },
+  "Suspicious": {
+   "Calm": 1,
+   "PressLips": 0.35,
+   "SquintLeft": 0.5,
+   "SquintRight": 0.5,
+   "FrownLeft": 0.2,
+   "FrownRight": 0.2,
+   "LookSide": -0.25,
+   "HeadTurn": 4
+  },
+  "Tired": {
+   "Calm": 1,
+   "FrownLeft": 0.2,
+   "FrownRight": 0.2,
+   "JawOpen": 0.04,
+   "EyeLeft": 0.3,
+   "EyeRight": 0.3,
+   "HeadNod": 3
+  },
+  "Irritated": {
+   "Calm": 1,
+   "PressLips": 0.55,
+   "DimpleLeft": 0.7,
+   "FrownLeft": 0.3,
+   "FrownRight": 0.3,
+   "SquintLeft": 0.2,
+   "SquintRight": 0.2
+  },
+  "Embarrassed": {
+   "Embarrassed": -0.35,
+   "Calm": 1,
+   "PressLips": 0.4,
+   "StretchLeft": 0.4,
+   "StretchRight": 0.4,
+   "LookHigh": -0.35,
+   "LookSide": 0.35,
+   "HeadNod": 3
+  },
+  "Curious": {
+   "Calm": 0.7,
+   "BrowLiftLeft": 0.4,
+   "BrowLiftRight": 0.4,
+   "WideLeft": 0.25,
+   "WideRight": 0.25,
+   "HeadTilt": 4
+  },
+  "Lonely": {
+   "Calm": 1,
+   "FrownLeft": 0.55,
+   "FrownRight": 0.55,
+   "ChinUp": 0.2,
+   "LookHigh": -0.35
+  },
+  "Relieved": {
+   "Relieved": -0.4,
+   "SmileLeft": 0.35,
+   "SmileRight": 0.35,
+   "CheekUpLeft": 0.15,
+   "CheekUpRight": 0.15,
+   "EyeLeft": 0.2,
+   "EyeRight": 0.2
+  },
+  "Serious": {
+   "Calm": 1,
+   "PressLips": 0.15
+  },
+  "Surprised": {
+   "Calm": 1,
+   "JawOpen": 0.3,
+   "WideLeft": 0.5,
+   "WideRight": 0.5,
+   "BrowLiftLeft": 0.4,
+   "BrowLiftRight": 0.4
+  }
+ }
 }
