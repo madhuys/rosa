@@ -1,0 +1,54 @@
+// Her face as separate parts that mix: named faces, single moves (left and right apart) and feelings, laid over whatever she is doing.
+// faces.json holds the named faces and the tags Rosa may write; main.py reads the same file.
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const MARK=0xE000,TAG=/\[([^\]]*)\]/g,BUSY=/^(JawOpen|RoundLips|KissLips|PressLips|BiteLip|Clench|ChinUp|LowerLip|UpperLip|Puff|CheeksIn|JawSide|JawForward|MouthSide|Stretch)/,LIPS=/^(Smile|Dimple|Frown)/;
+export class Faces{
+  constructor(J,D){this.J=J;this.D=D;this.K=J.shapes;this.at=Object.fromEntries(J.names.map((n,i)=>[n,i+J.shapes]));this.on={};this.fine={};this.power=1;this.now={};this.acts=[];this.busy=0;this.T=0;this.out=new Float32Array(200);
+    // "winks the other eye" before "winks", "tongue to the nose" before "tongue"
+    const wide=new Set(['Closed smile','Wink','Tongue out','Jaw to the side']);this.re=D.faces.map((f,i)=>({i,re:new RegExp(f.words,'i')})).sort((a,b)=>wide.has(D.faces[a.i].name)-wide.has(D.faces[b.i].name))}
+  find(piece){const p=piece.trim(),x=this.D.faces.findIndex(f=>f.tag===p.toLowerCase());return x>=0?x:this.re.find(r=>r.re.test(p))?.i??-1}
+  // ---- what Rosa writes: "[smug, winks] Hola" -> "[smug] ◆Hola", ◆ one letter that stands for the face
+  hide(text,known){return text.replace(TAG,(m,t)=>{const say=[];let marks='',tongue=false;for(const p of t.split(/,| and /)){const k=known?.has(p.trim().toLowerCase())?-1:this.find(p);if(k>=0&&this.D.faces[k].name==='Tongue out'){tongue=true;continue}if(k<0)say.push(p.trim());else marks+=String.fromCharCode(MARK+k)}return tongue?`[sticks tongue out${marks}]`:(say.some(Boolean)?`[${say.filter(Boolean).join(', ')}] `:'')+marks})}
+  // one part of her answer -> the words for her voice, and which face comes at which word
+  take(part){const acts=[];let n=0;for(const m of part.matchAll(/\[[^\]]*\]|[\uE000-\uE0FF]|[^\s\[\uE000-\uE0FF]+/g)){const c=m[0].charCodeAt(0);for(const q of m[0][0]==='['?m[0]:'')if(q>='\uE000'&&q<='\uE0FF')acts.push({word:0,face:q.charCodeAt(0)-MARK});if(c>=MARK&&c<MARK+256)acts.push({word:n,face:c-MARK});else if(m[0][0]!=='['&&/\w/.test(m[0]))n++}
+    return {text:part.replace(/[\uE000-\uE0FF]/g,'').replace(/\s+/g,' ').trim(),acts,words:n}}
+  // seconds her voice waits, so a kiss at the start or the end of a sentence has the mouth to itself
+  wait(acts,words,end){let s=0;for(const a of acts||[]){const f=this.D.faces[a.face];if(f.mouth&&(end?words>0&&a.word>=words:a.word===0))s=Math.max(s,f.sec*.8)}return s}
+  play(acts,words,T,lead){for(const a of acts||[]){const f=this.D.faces[a.face],w=T?.words||[],t=!T||a.word===0&&lead?0:a.word>=words&&words?lead+T.dur-.1:lead+(w[Math.min(a.word,w.length-1)]?.[1]||0)-.12;this.acts.push({t0:this.T+Math.max(0,t),sec:f.sec,mix:f.mix})}}
+  stop(){this.acts=[]}
+  // ---- sums it all up and lays it over a (her own amounts); a itself stays as it was
+  put(a,dt,talking,jump){this.T+=dt;const want={},add=(m,k)=>{for(const n in m)want[n]=(want[n]||0)+m[n]*k};for(const f of this.D.faces)if(this.on[f.name])add(f.mix,this.power);add(this.fine,1);
+    const u=jump?1:1-Math.exp(-dt*9),now=this.now;for(const n of new Set([...Object.keys(want),...Object.keys(now)])){now[n]=(now[n]||0)+((want[n]||0)-(now[n]||0))*u;if(Math.abs(now[n])<1e-3&&!want[n])delete now[n]}
+    this.busy+=((talking?1:0)-this.busy)*(jump?1:1-Math.exp(-dt*14));const m={...now};let beat=this.T;this.acts=this.acts.filter(x=>this.T<x.t0+x.sec+.5);
+    for(const x of this.acts){const q=this.T-x.t0,r=Math.min(.16,x.sec*.35),k=ease(q/r)*(1-ease((q-x.sec+r)/(r*1.6)));if(k>0&&(x.mix.TongueWag||x.mix.TongueLick))beat=q;if(k>0)for(const n in x.mix)m[n]=(m[n]||0)+x.mix[n]*k}
+    const o=this.out,at=this.at,own0=at.TongueTip;o.set(a);let some=false;for(const n in m){some=true;break}if(!some)return o;
+    // a face made with the mouth takes the place of her resting smile
+    let mouth=0;for(const n in m)if(BUSY.test(n)||/^(Tongue|Frown)/.test(n))mouth=Math.max(mouth,Math.min(1,Math.abs(m[n])));if(mouth){const r=1-.9*mouth*(1-this.busy);for(let i=this.K;i<own0;i++)o[i]*=r}
+    // while she speaks her words own the lips and the jaw
+    for(const n in m)if(this.busy>.01){if(BUSY.test(n))m[n]*=1-.8*this.busy;else if(LIPS.test(n))m[n]*=1-.45*this.busy;else if(/^Tongue/.test(n))m[n]*=1-this.busy}
+    // the tongue needs the mouth to itself, and her eyes stay on you while it is out
+    const own=at.TongueTip,his=clamp(a[own]+a[own+1]+a[own+2]+a[own+3]+a[own+4]),lk=clamp(m.TongueLick||0),up=clamp(m.TongueUp||0)*(1-lk),tg=clamp(m.Tongue||0)*(1-up)*(1-lk),out=clamp(tg+up+lk+his),not=1-out;
+    if(out>0){for(const n of ['JawOpen','RoundLips','KissLips','PressLips','BiteLip','Clench','UpperLipIn','LowerLipIn','LowerLipOut','ChinUp','PuffLeft','PuffRight','CheeksIn','JawSide','MouthSide','LookSide','LookHigh'])if(m[n])m[n]*=not}
+    const shut=clamp(m.PressLips||0);if(m.JawOpen)m.JawOpen*=1-shut;if(m.Clench&&m.JawOpen)m.JawOpen*=1-clamp(m.Clench);
+    const put=(n,v)=>{if(v&&at[n]!==undefined)o[at[n]]+=v},two=(n,l,r)=>{const v=clamp(m[n]||0,-1,1);put(v<0?l:r,Math.abs(v));delete m[n]};
+    const hat=(g,c)=>clamp(1-Math.abs(g-c));if(tg>0){const g=tg*3,wag=m.TongueWag?Math.sin(beat*5)*clamp(m.TongueWag):0,s=clamp((m.TongueSide||0)+wag,-1,1),b=Math.abs(s),k=1-his,L=s<0?'Right':'Left';put('TongueTip',hat(g,1)*k);put('TongueHalf',hat(g,2)*k);put('TongueOut',hat(g,3)*clamp(1-b*2)*k);put('Tongue'+L,hat(g,3)*hat(b*2,1)*k);put('TongueCurl'+L,hat(g,3)*hat(b*2,2)*k)}
+    if(up>0){const g=up*3;put('TongueUpInside',hat(g,1)*(1-his));put('TongueFoldHalf',hat(g,2)*(1-his));put('TongueFold',hat(g,3)*(1-his))}if(lk>0){const s=-Math.cos(beat*Math.PI/1.7),b=Math.abs(s),k=lk*(1-his);put('TongueCurl'+(s<0?'Right':'Left'),b*k);put('TongueFoldHalf',(1-b)*k)}for(const n of ['Tongue','TongueSide','TongueUp','TongueWag','TongueLick'])delete m[n];
+    // her own left is on your right: "left" on the sliders is what you see
+    two('LookSide','LookRight','LookLeft');two('LookHigh','LookDown','LookUp');two('JawSide','JawRight','JawLeft');two('MouthSide','MouthRight','MouthLeft');
+    for(const [e,s] of [['EyeLeft','Left'],['EyeRight','Right']]){const v=clamp(m[e]||0);if(v){put('BlinkHalf'+s,v<.5?2*v:2-2*v);put('Blink'+s,Math.max(0,2*v-1))}delete m[e]}
+    for(const n in m)put(n,clamp(m[n],0,1.15));
+    // no eye shuts further than shut, whatever is added up (a wink on top of a blink, a squint on top of a laugh)
+    for(let e=0;e<2;e++){const L=this.J.lid[e];let c=0;for(let i=0;i<L.length;i++)if(o[i])c+=L[i]*o[i];if(c>1)o[at[e?'BlinkRight':'BlinkLeft']]-=c-1}
+    return o}
+  // ---- the pane
+  pane(el,keep){const D=this.D,mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},chips=mk('div','row chips'),tune=mk('div','tune'),draw=()=>{chips.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',!!this.on[b.textContent]);b.setAttribute('aria-pressed',!!this.on[b.textContent])});tune.querySelectorAll('input[type=range]').forEach(r=>{r.value=this.fine[r.dataset.k.replace('*','Left')]||this.fine[r.dataset.k.replace('*','Right')]||0;r.parentElement.classList.toggle('on',+r.value!==0)})};
+    for(const f of D.faces){const b=mk('button','',f.name);b.onclick=()=>{if(this.on[f.name])delete this.on[f.name];else this.on[f.name]=1;draw()};chips.append(b)}
+    const slide=(name,lo,v,f,k)=>{const l=mk('label','slide'),s=mk('span','',name),r=mk('input');r.type='range';r.min=lo;r.max=1;r.step=.01;r.value=v;if(k)r.dataset.k=k;r.oninput=()=>{f(+r.value);l.classList.toggle('on',+r.value!==0)};r.ondblclick=()=>{r.value=k?0:1;r.oninput()};l.append(s,r);return l};
+    let side='both';const sides=mk('div','row');for(const [n,t] of [['both','Both sides'],['Left','Her left'],['Right','Her right']]){const b=mk('button',n===side?'on':'',t);b.onclick=()=>{side=n;sides.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};sides.append(b)}
+    for(const g of D.parts){const d=mk('details');d.append(mk('summary','',g.name));if(g.name==='Tongue')d.append(mk('p','note','Her eyes stay on you while her tongue is out.'));for(const [n,k,both] of g.rows)d.append(slide(n,both?-1:0,0,v=>{const set=q=>{if(v)this.fine[q]=v;else delete this.fine[q]};if(k.endsWith('*')){for(const s of ['Left','Right'])if(side==='both'||side===s)set(k.slice(0,-1)+s)}else set(k)},k));tune.append(d)}
+    // mixes the owner keeps, in this browser
+    const mine=mk('div','row'),read=()=>{try{return JSON.parse(localStorage.getItem('rosa-mixes')||'{}')}catch{return {}}},show=()=>{mine.replaceChildren(...Object.entries(read()).map(([n,x])=>{const s=mk('span','kept'),b=mk('button','',n),q=mk('button','x','×');q.title='Remove '+n;q.setAttribute('aria-label','Remove '+n);b.onclick=()=>{this.on={...x.on};this.fine={...x.fine};draw()};q.onclick=()=>{const a=read();delete a[n];localStorage.setItem('rosa-mixes',JSON.stringify(a));show()};s.append(b,q);return s}))};
+    const f=mk('form','keep'),i=mk('input'),go=mk('button','','Keep'),clear=mk('button','','Clear the face');i.placeholder='Name this mix';i.maxLength=24;i.setAttribute('aria-label','Name this mix');clear.type='button';clear.onclick=()=>{this.on={};this.fine={};draw()};f.onsubmit=e=>{e.preventDefault();const n=i.value.trim();if(!n||!(Object.keys(this.on).length+Object.keys(this.fine).length))return;const a=read();a[n]={on:this.on,fine:this.fine};localStorage.setItem('rosa-mixes',JSON.stringify(a));i.value='';show()};f.append(i,go);
+    el.append(chips,slide('Strength',0,1,v=>this.power=v),clear,mk('h2','','Fine tune'),sides,tune,mk('h2','','Your mixes'),f,mine);show()}
+}
+export async function loadFaces(J,base){return new Faces(J,await(await fetch(base+'faces.json',{cache:'no-cache'})).json())}

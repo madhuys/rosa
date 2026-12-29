@@ -1,0 +1,812 @@
+{
+ "faces": [
+  {
+   "name": "Closed smile",
+   "tag": "smiles",
+   "words": "smil(e|es|ing)$",
+   "sec": 1.6,
+   "mouth": true,
+   "mix": {
+    "SmileLeft": 0.62,
+    "SmileRight": 0.62,
+    "CheekUpLeft": 0.3,
+    "CheekUpRight": 0.3,
+    "DimpleLeft": 0.25,
+    "DimpleRight": 0.25,
+    "PressLips": 0.25
+   }
+  },
+  {
+   "name": "Big smile",
+   "tag": "grins",
+   "words": "grin|big smile|beam",
+   "sec": 1.6,
+   "mouth": true,
+   "mix": {
+    "SmileLeft": 0.9,
+    "SmileRight": 0.9,
+    "CheekUpLeft": 0.45,
+    "CheekUpRight": 0.45,
+    "SquintLeft": 0.2,
+    "SquintRight": 0.2,
+    "UpperLipUpLeft": 0.3,
+    "UpperLipUpRight": 0.3,
+    "LowerLipDownLeft": 0.35,
+    "LowerLipDownRight": 0.35,
+    "JawOpen": 0.1
+   }
+  },
+  {
+   "name": "Laughing",
+   "tag": "laughing face",
+   "words": "laughing face",
+   "sec": 1.6,
+   "mouth": true,
+   "mix": {
+    "Laughter": 0.25,
+    "JawOpen": 0.5,
+    "SmileLeft": 0.85,
+    "SmileRight": 0.85,
+    "CheekUpLeft": 0.45,
+    "CheekUpRight": 0.45,
+    "SquintLeft": 0.25,
+    "SquintRight": 0.25,
+    "UpperLipUpLeft": 0.45,
+    "UpperLipUpRight": 0.45
+   }
+  },
+  {
+   "name": "Smirk",
+   "tag": "smirks",
+   "words": "smirk|half smile",
+   "sec": 1.6,
+   "mouth": true,
+   "mix": {
+    "SmileLeft": 0.75,
+    "DimpleLeft": 0.5,
+    "CheekUpLeft": 0.25,
+    "SquintLeft": 0.2,
+    "MouthLeft": 0.12
+   }
+  },
+  {
+   "name": "Brows up",
+   "tag": "raises eyebrows",
+   "words": "(raise|lift)s?( her)?( both)? (eye)?brows|brows up",
+   "sec": 1.4,
+   "mouth": false,
+   "mix": {
+    "browInnerUp": 0.9,
+    "browOuterUpLeft": 0.9,
+    "browOuterUpRight": 0.9
+   }
+  },
+  {
+   "name": "One brow up",
+   "tag": "raises one eyebrow",
+   "words": "(raise|lift|cock|arch)(s|es)? (one|an|her) (eye)?brow$|one brow",
+   "sec": 1.6,
+   "mouth": false,
+   "mix": {
+    "browOuterUpLeft": 1,
+    "browDownRight": 0.5,
+    "SquintRight": 0.2
+   }
+  },
+  {
+   "name": "Frown",
+   "tag": "frowns",
+   "words": "frown|furrow|scowl|knits? ",
+   "sec": 1.6,
+   "mouth": false,
+   "mix": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "SquintLeft": 0.3,
+    "SquintRight": 0.3
+   }
+  },
+  {
+   "name": "Surprised",
+   "tag": "looks surprised",
+   "words": "looks? surprised|surprised face",
+   "sec": 1.5,
+   "mouth": true,
+   "mix": {
+    "browInnerUp": 0.8,
+    "browOuterUpLeft": 0.9,
+    "browOuterUpRight": 0.9,
+    "WideLeft": 0.75,
+    "WideRight": 0.75,
+    "JawOpen": 0.6,
+    "RoundLips": 0.6,
+    "KissLips": 0.2
+   }
+  },
+  {
+   "name": "Mouth wide",
+   "tag": "drops her jaw",
+   "words": "jaw drop|drops? (her |the )?(jaw|mouth)|mouth (wide|open)|opens? (her )?mouth",
+   "sec": 1.4,
+   "mouth": true,
+   "mix": {
+    "JawOpen": 1,
+    "LowerLipDownLeft": 0.2,
+    "LowerLipDownRight": 0.2
+   }
+  },
+  {
+   "name": "Sad",
+   "tag": "sad face",
+   "words": "sad face|looks sad",
+   "sec": 1.8,
+   "mouth": true,
+   "mix": {
+    "Sad": 0.7,
+    "browInnerUp": 0.7,
+    "FrownLeft": 0.6,
+    "FrownRight": 0.6,
+    "ChinUp": 0.35
+   }
+  },
+  {
+   "name": "Disgust",
+   "tag": "looks disgusted",
+   "words": "looks? disgusted|disgusted face|gags?$|wrinkles? (her )?nose|scrunch",
+   "sec": 1.5,
+   "mouth": true,
+   "mix": {
+    "Disgusted": 0.6,
+    "noseSneerLeft": 0.8,
+    "noseSneerRight": 0.8,
+    "UpperLipUpLeft": 0.45,
+    "UpperLipUpRight": 0.45,
+    "browDownLeft": 0.45,
+    "browDownRight": 0.45,
+    "SquintLeft": 0.3,
+    "SquintRight": 0.3
+   }
+  },
+  {
+   "name": "Worried",
+   "tag": "looks worried",
+   "words": "looks? worried|worried face",
+   "sec": 1.7,
+   "mouth": true,
+   "mix": {
+    "browInnerUp": 1,
+    "Nervous": 0.5,
+    "StretchLeft": 0.35,
+    "StretchRight": 0.35
+   }
+  },
+  {
+   "name": "Kiss",
+   "tag": "blows a kiss",
+   "words": "kiss|smooch|mwah",
+   "sec": 1.1,
+   "mouth": true,
+   "mix": {
+    "KissLips": 1.15,
+    "PressLips": 0.45,
+    "EyeLeft": 0.22,
+    "EyeRight": 0.22,
+    "PuffLeft": 0.1,
+    "PuffRight": 0.1
+   }
+  },
+  {
+   "name": "Puffed cheeks",
+   "tag": "puffs her cheeks",
+   "words": "puff",
+   "sec": 1.5,
+   "mouth": true,
+   "mix": {
+    "PuffLeft": 1,
+    "PuffRight": 1,
+    "PressLips": 0.55
+   }
+  },
+  {
+   "name": "Cheeks in",
+   "tag": "sucks in her cheeks",
+   "words": "sucks?( in)?( her)? cheeks|fish",
+   "sec": 1.5,
+   "mouth": true,
+   "mix": {
+    "CheeksIn": 1,
+    "KissLips": 0.35
+   }
+  },
+  {
+   "name": "Clenched teeth",
+   "tag": "clenches her teeth",
+   "words": "clench|grit|bares?|teeth",
+   "sec": 1.4,
+   "mouth": true,
+   "mix": {
+    "Clench": 1,
+    "StretchLeft": 0.7,
+    "StretchRight": 0.7,
+    "LowerLipDownLeft": 0.75,
+    "LowerLipDownRight": 0.75,
+    "UpperLipUpLeft": 0.45,
+    "UpperLipUpRight": 0.45,
+    "browDownLeft": 0.4,
+    "browDownRight": 0.4
+   }
+  },
+  {
+   "name": "Snarl",
+   "tag": "snarls",
+   "words": "snarl|growl",
+   "sec": 1.4,
+   "mouth": true,
+   "mix": {
+    "Clench": 0.8,
+    "noseSneerLeft": 1,
+    "noseSneerRight": 1,
+    "UpperLipUpLeft": 0.9,
+    "UpperLipUpRight": 0.9,
+    "browDownLeft": 0.8,
+    "browDownRight": 0.8,
+    "LowerLipDownLeft": 0.35,
+    "LowerLipDownRight": 0.35,
+    "SquintLeft": 0.3,
+    "SquintRight": 0.3
+   }
+  },
+  {
+   "name": "Pout",
+   "tag": "pouts",
+   "words": "pouts?$|pouting",
+   "sec": 1.7,
+   "mouth": true,
+   "mix": {
+    "LowerLipOut": 0.8,
+    "ChinUp": 0.6,
+    "KissLips": 0.2,
+    "FrownLeft": 0.4,
+    "FrownRight": 0.4,
+    "browInnerUp": 0.35
+   }
+  },
+  {
+   "name": "Bite lip",
+   "tag": "bites her lip",
+   "words": "bit(e|es|ing)",
+   "sec": 1.5,
+   "mouth": true,
+   "mix": {
+    "BiteLip": 1.1,
+    "LowerLipIn": 0.55,
+    "JawOpen": 0.12,
+    "SmileLeft": 0.2,
+    "SmileRight": 0.2,
+    "UpperLipUpLeft": 0.55,
+    "UpperLipUpRight": 0.55
+   }
+  },
+  {
+   "name": "Lips pressed",
+   "tag": "presses her lips",
+   "words": "press|tight lips|zip",
+   "sec": 1.4,
+   "mouth": true,
+   "mix": {
+    "PressLips": 1,
+    "UpperLipIn": 0.35,
+    "LowerLipIn": 0.35
+   }
+  },
+  {
+   "name": "O mouth",
+   "tag": "makes an O",
+   "words": "(makes? an? o|o mouth)$",
+   "sec": 1.3,
+   "mouth": true,
+   "mix": {
+    "RoundLips": 0.75,
+    "KissLips": 0.75,
+    "JawOpen": 0.65
+   }
+  },
+  {
+   "name": "Tongue out",
+   "tag": "sticks tongue out",
+   "words": "tongue",
+   "sec": 1.6,
+   "mouth": true,
+   "mix": {
+    "Tongue": 1
+   }
+  },
+  {
+   "name": "Tongue peek",
+   "tag": "peeks her tongue out",
+   "words": "tongue.*(peek|peep|tip$)|(peek|peep)s?.*tongue|tip of (her|the) tongue",
+   "sec": 1.2,
+   "mouth": true,
+   "mix": {
+    "Tongue": 0.36
+   }
+  },
+  {
+   "name": "Lick lips",
+   "tag": "licks her lips",
+   "words": "lick",
+   "sec": 1.9,
+   "mouth": true,
+   "mix": {
+    "TongueLick": 1
+   }
+  },
+  {
+   "name": "Tongue to the nose",
+   "tag": "touches her nose with her tongue",
+   "words": "tongue.*(nose|up$)|nose.*tongue|(fold|curl)s?.*tongue",
+   "sec": 2.2,
+   "mouth": true,
+   "mix": {
+    "TongueUp": 1
+   }
+  },
+  {
+   "name": "Tongue left",
+   "tag": "tongue to the left",
+   "words": "tongue.*(left|side|corner)",
+   "sec": 1.7,
+   "mouth": true,
+   "mix": {
+    "Tongue": 1,
+    "TongueSide": -1
+   }
+  },
+  {
+   "name": "Tongue right",
+   "tag": "tongue to the right",
+   "words": "tongue.*right",
+   "sec": 1.7,
+   "mouth": true,
+   "mix": {
+    "Tongue": 1,
+    "TongueSide": 1
+   }
+  },
+  {
+   "name": "Tongue side to side",
+   "tag": "waggles her tongue",
+   "words": "tongue.*(side to side|both|around)|(wag|waggle|wiggle|flick)s?.*tongue",
+   "sec": 2.6,
+   "mouth": true,
+   "mix": {
+    "Tongue": 1,
+    "TongueWag": 1
+   }
+  },
+  {
+   "name": "Wink",
+   "tag": "winks",
+   "words": "wink",
+   "sec": 0.5,
+   "mouth": false,
+   "mix": {
+    "EyeLeft": 1,
+    "CheekUpLeft": 0.35,
+    "SmileLeft": 0.3
+   }
+  },
+  {
+   "name": "Other wink",
+   "tag": "winks the other eye",
+   "words": "wink.*(other|right)",
+   "sec": 0.5,
+   "mouth": false,
+   "mix": {
+    "EyeRight": 1,
+    "CheekUpRight": 0.35,
+    "SmileRight": 0.3
+   }
+  },
+  {
+   "name": "Eyes shut",
+   "tag": "closes her eyes",
+   "words": "(close|shut)s?( her)? eyes|eyes (closed|shut)",
+   "sec": 1.3,
+   "mouth": false,
+   "mix": {
+    "EyeLeft": 1,
+    "EyeRight": 1
+   }
+  },
+  {
+   "name": "Eyes wide",
+   "tag": "widens her eyes",
+   "words": "widens?|wide eyes|eyes wide",
+   "sec": 1.3,
+   "mouth": false,
+   "mix": {
+    "WideLeft": 0.9,
+    "WideRight": 0.9
+   }
+  },
+  {
+   "name": "Squint",
+   "tag": "squints",
+   "words": "squint|narrows?",
+   "sec": 1.6,
+   "mouth": false,
+   "mix": {
+    "SquintLeft": 0.9,
+    "SquintRight": 0.9,
+    "CheekUpLeft": 0.35,
+    "CheekUpRight": 0.35,
+    "browDownLeft": 0.25,
+    "browDownRight": 0.25
+   }
+  },
+  {
+   "name": "Side eye",
+   "tag": "side-eyes",
+   "words": "side.?eye|looks? (away|aside|left)",
+   "sec": 1.4,
+   "mouth": false,
+   "mix": {
+    "LookSide": 0.9,
+    "SquintLeft": 0.25,
+    "SquintRight": 0.25
+   }
+  },
+  {
+   "name": "Look down",
+   "tag": "looks down",
+   "words": "looks? down",
+   "sec": 1.4,
+   "mouth": false,
+   "mix": {
+    "LookHigh": -0.8
+   }
+  },
+  {
+   "name": "Nostrils",
+   "tag": "flares her nostrils",
+   "words": "nostril|flares?",
+   "sec": 1.2,
+   "mouth": false,
+   "mix": {
+    "NostrilsWide": 1,
+    "noseSneerLeft": 0.2,
+    "noseSneerRight": 0.2
+   }
+  },
+  {
+   "name": "Jaw to the side",
+   "tag": "shifts her jaw",
+   "words": "jaw",
+   "sec": 1.4,
+   "mouth": true,
+   "mix": {
+    "JawSide": 0.8,
+    "MouthSide": 0.25
+   }
+  }
+ ],
+ "parts": [
+  {
+   "name": "Brows",
+   "rows": [
+    [
+     "Inner brows up",
+     "browInnerUp"
+    ],
+    [
+     "Outer brow up",
+     "browOuterUp*"
+    ],
+    [
+     "Brow down",
+     "browDown*"
+    ]
+   ]
+  },
+  {
+   "name": "Eyes",
+   "rows": [
+    [
+     "Shut",
+     "Eye*"
+    ],
+    [
+     "Wide",
+     "Wide*"
+    ],
+    [
+     "Squint",
+     "Squint*"
+    ],
+    [
+     "Look left or right",
+     "LookSide",
+     "both"
+    ],
+    [
+     "Look down or up",
+     "LookHigh",
+     "both"
+    ]
+   ]
+  },
+  {
+   "name": "Nose and cheeks",
+   "rows": [
+    [
+     "Nose wrinkle",
+     "noseSneer*"
+    ],
+    [
+     "Nostrils wide",
+     "NostrilsWide"
+    ],
+    [
+     "Nostrils narrow",
+     "NostrilsNarrow"
+    ],
+    [
+     "Cheek up",
+     "CheekUp*"
+    ],
+    [
+     "Cheek puffed",
+     "Puff*"
+    ],
+    [
+     "Cheeks sucked in",
+     "CheeksIn"
+    ]
+   ]
+  },
+  {
+   "name": "Lips",
+   "rows": [
+    [
+     "Smile",
+     "Smile*"
+    ],
+    [
+     "Dimple",
+     "Dimple*"
+    ],
+    [
+     "Corner down",
+     "Frown*"
+    ],
+    [
+     "Corner back",
+     "Stretch*"
+    ],
+    [
+     "Upper lip up",
+     "UpperLipUp*"
+    ],
+    [
+     "Lower lip down",
+     "LowerLipDown*"
+    ],
+    [
+     "Round",
+     "RoundLips"
+    ],
+    [
+     "Kiss",
+     "KissLips"
+    ],
+    [
+     "Press",
+     "PressLips"
+    ],
+    [
+     "Bite lower lip",
+     "BiteLip"
+    ],
+    [
+     "Upper lip in",
+     "UpperLipIn"
+    ],
+    [
+     "Lower lip in",
+     "LowerLipIn"
+    ],
+    [
+     "Upper lip out",
+     "UpperLipOut"
+    ],
+    [
+     "Lower lip out",
+     "LowerLipOut"
+    ],
+    [
+     "Mouth to one side",
+     "MouthSide",
+     "both"
+    ]
+   ]
+  },
+  {
+   "name": "Jaw, chin and neck",
+   "rows": [
+    [
+     "Jaw open",
+     "JawOpen"
+    ],
+    [
+     "Jaw to one side",
+     "JawSide",
+     "both"
+    ],
+    [
+     "Jaw forward",
+     "JawForward"
+    ],
+    [
+     "Teeth together",
+     "Clench"
+    ],
+    [
+     "Chin up",
+     "ChinUp"
+    ],
+    [
+     "Neck tight",
+     "NeckTight"
+    ]
+   ]
+  },
+  {
+   "name": "Tongue",
+   "rows": [
+    [
+     "Out",
+     "Tongue"
+    ],
+    [
+     "Left or right",
+     "TongueSide",
+     "both"
+    ],
+    [
+     "Up to the nose",
+     "TongueUp"
+    ],
+    [
+     "Side to side",
+     "TongueWag"
+    ],
+    [
+     "Along the upper lip",
+     "TongueLick"
+    ]
+   ]
+  },
+  {
+   "name": "Feelings",
+   "rows": [
+    [
+     "Happy",
+     "Happy"
+    ],
+    [
+     "Sad",
+     "Sad"
+    ],
+    [
+     "Angry",
+     "Angry"
+    ],
+    [
+     "Silly",
+     "Silly"
+    ],
+    [
+     "Disgusted",
+     "Disgusted"
+    ],
+    [
+     "Laughter",
+     "Laughter"
+    ],
+    [
+     "Pouty",
+     "Pouty"
+    ],
+    [
+     "Sick",
+     "Sick"
+    ],
+    [
+     "Pain",
+     "Pain"
+    ],
+    [
+     "Dizzy",
+     "Dizzy"
+    ],
+    [
+     "Hate",
+     "Hate"
+    ],
+    [
+     "Obligated smile",
+     "Obligated_smile"
+    ],
+    [
+     "Nervous",
+     "Nervous"
+    ],
+    [
+     "Daydreaming",
+     "Daydreaming"
+    ],
+    [
+     "Shy",
+     "Shy"
+    ],
+    [
+     "Arrogant",
+     "Arrogant"
+    ],
+    [
+     "Confused",
+     "Confused"
+    ],
+    [
+     "Adorable",
+     "Adorable"
+    ],
+    [
+     "Focused",
+     "Focused"
+    ],
+    [
+     "Thinking",
+     "Thinking"
+    ],
+    [
+     "Suspicious",
+     "Suspicious"
+    ],
+    [
+     "Tired",
+     "Tired"
+    ],
+    [
+     "Irritated",
+     "Irritated"
+    ],
+    [
+     "Embarrassed",
+     "Embarrassed"
+    ],
+    [
+     "Curious",
+     "Curious"
+    ],
+    [
+     "Lonely",
+     "Lonely"
+    ],
+    [
+     "Relieved",
+     "Relieved"
+    ],
+    [
+     "Serious",
+     "Serious"
+    ],
+    [
+     "Surprised",
+     "Surprised"
+    ]
+   ]
+  }
+ ]
+}
