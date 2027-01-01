@@ -1,4 +1,5 @@
 import {Ease} from './ease.js';
+import {Awake} from './awake.js';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {loadRosa} from './head.js';
@@ -87,6 +88,10 @@ function captionWord(cap,word){
 }
 function words(t){if(!say?.T?.words)return;const W=say.T.words;if(!W.length){if(t>=-1e-3)say.pull?.(0);return}let n=0;while(n<W.length&&t>=+W[n][1])n++;if(n===say.shown)return;say.shown=n;say.pull?.(n);const cap=$('#cap');while(cap.children.length<n)captionWord(cap,W[cap.children.length][0]||'');if(n>6)cap.scrollTop=cap.scrollHeight;const log=say.log||[];for(let i=0;i<log.length;i++)log[i].classList.toggle('on',i<n)}
 let ac;const wake=()=>{ac??=new AudioContext();if(ac.state!=='running')ac.resume()};addEventListener('pointerdown',wake);addEventListener('keydown',wake);
+// the phone stays awake from the question to a little after her last word (awake.js); back from a dark screen, her sound goes on
+const awake=new Awake({busy:()=>mode==='talk'||mode==='voice'||mode==='hold'||flights.length>0||mode==='think'&&!$('#cap').classList.contains('gone')});
+setInterval(()=>awake.tick(),500);document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(ac)wake();awake.tick()});
+for(const[q,e]of[['#ask','submit'],['#mic','click']])$(q)?.addEventListener(e,()=>awake.on());
 // an answer goes to her voice in parts, all at once: she starts on the first while the rest is still being made
 const TNG='[sticks tongue out]';
 function parts(text){const cut=text.split(/(\[[^\]]*tongue[^\]]*\])/i);if(cut.length>1)return cut.flatMap(x=>/^\[[^\]]*tongue/i.test(x)?[x]:/\w/.test(x.replace(/\[[^\]]*\]?/g,''))?parts(x):[]);const bits=text.match(/(?:\[[^\]]*\]\s*)*[^.!?\[]*(?:[.!?…]+["']?|$)|\[[^\]]*\]/g)?.map(x=>x.trim()).filter(Boolean)||[text],out=[];const n=x=>(x.replace(/\[[^\]]*\]/g,'').match(/\w+/g)||[]).length;
@@ -246,7 +251,7 @@ try{who=localStorage.getItem('talk-who')||'rosa'}catch(e){}
 pick(P.has("body")&&!OUT?"rosa":who,true);
 if(!OUT&&!capture&&!P.has('view')&&!P.has('a')&&!P.has('trace')){
   import('./body.js').then(({bodyStage})=>{
-    bodyView=bodyStage(cv.parentElement,()=>{if(say||live||mode==='think')cut()});
+    bodyView=bodyStage(cv.parentElement,()=>{});
     bodyView.show(who==='rosa'&&turn===0)
   }).catch(console.error)
 }
@@ -260,7 +265,8 @@ let ears=null,eyes=null;const senses=import('./senses.js').then(({Ears,Eyes})=>{
     hear:async b=>{const r=await fetch(api('hear'),{method:'POST',headers:{'Content-Type':b.type,...pass},body:b}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.detail||'She could not hear that. Try again.');return(j.text||'').trim()}})}).catch(e=>console.warn('no microphone or camera',e));
 // ---- a phone: what was said opens from the button at the top right; the page keeps the height the keyboard leaves
 const small=matchMedia('(max-width:820px),(max-height:500px)'),open=on=>{document.body.classList.toggle('open',on);$('#menu').setAttribute('aria-expanded',on)};$('#menu').onclick=()=>{open(!document.body.classList.contains('open'));$('#log').lastElementChild?.scrollIntoView({block:'end'})};addEventListener('keydown',e=>e.key==='Escape'&&open(false));
-let tap=null;cv.addEventListener('pointerdown',e=>{open(false);tap={x:e.clientX,y:e.clientY,t:performance.now()}});cv.addEventListener('pointerup',e=>{if(!tap)return;const d=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),hit=d<14&&performance.now()-tap.t<450;tap=null;if(hit&&(say||live||mode==='talk'||mode==='think'||mode==='hold'))cut()});cv.addEventListener('pointercancel',()=>{tap=null});
+// a tap on her never stops her: it may only be there to wake a dim screen (owner, 1 Jan 2027). A new line or the microphone does
+cv.addEventListener('pointerdown',()=>open(false));
 const place=()=>{(small.matches?$('#right'):$('main')).append($('#exact'));open(false)};small.addEventListener('change',place);place();
 const vv=window.visualViewport,fit=()=>{if(vv.scale>1.01)return;document.documentElement.style.setProperty('--tall',vv.height+'px');if(small.matches)scrollTo(0,0)};if(vv){vv.addEventListener('resize',fit);fit()}
 // ---- panes
