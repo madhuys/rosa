@@ -2165,8 +2165,8 @@
    "mouth": true,
    "mix": {
     "Calm": 1,
-    "JawSide": 0.8,
-    "MouthSide": 0.25
+    "JawSide": 1.35,
+    "MouthSide": 0.4
    }
   }
  ],
@@ -2787,5 +2787,56 @@
    "BrowLiftLeft": 0.4,
    "BrowLiftRight": 0.4
   }
- }
+ },
+ "sounds": [
+  {
+   "tag": "laughs",
+   "words": "laugh",
+   "face": "laughing face",
+   "alone": "Ay.",
+   "fish": "laughing"
+  },
+  {
+   "tag": "chuckles",
+   "words": "chuckl",
+   "face": "grins",
+   "alone": "Oh, my.",
+   "fish": "chuckling"
+  },
+  {
+   "tag": "giggles",
+   "words": "giggl",
+   "face": "laughing face",
+   "alone": "Ay, no.",
+   "fish": "giggling"
+  },
+  {
+   "tag": "cackles",
+   "words": "cackl",
+   "face": "laughing face",
+   "alone": "Ay, ay!",
+   "fish": "laughing"
+  },
+  {
+   "tag": "sobs",
+   "words": "\\bsob|weep|^cr(y|ies|ying)$|tears (run|roll|stream|fall|down)|bursts? into tears",
+   "face": "cries",
+   "alone": "Oh... oh.",
+   "fish": "sobbing"
+  },
+  {
+   "tag": "gasps",
+   "words": "gasp",
+   "face": "looks surprised",
+   "alone": "Ah!",
+   "fish": "gasping"
+  },
+  {
+   "tag": "sighs",
+   "words": "\\bsigh",
+   "face": "",
+   "alone": "Ahh.",
+   "fish": "sighing"
+  }
+ ]
 }
