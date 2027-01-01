@@ -1774,7 +1774,7 @@
    }
   },
   {
-   "name": "Bite lip",
+   "name": "Bite lip", "adult": true,
    "tag": "bites her lip",
    "words": "bit(e|es|ing)",
    "sec": 1.7,
@@ -1791,7 +1791,7 @@
    }
   },
   {
-   "name": "Bites one side",
+   "name": "Bites one side", "adult": true,
    "tag": "bites the side of her lip",
    "words": "bit(e|es|ing).*(side|corner)",
    "sec": 1.7,
@@ -1807,7 +1807,7 @@
    }
   },
   {
-   "name": "Bites upper lip",
+   "name": "Bites upper lip", "adult": true,
    "tag": "bites her upper lip",
    "words": "bit(e|es|ing).*upper",
    "sec": 1.7,
@@ -1868,7 +1868,7 @@
    }
   },
   {
-   "name": "Lick lips",
+   "name": "Lick lips", "adult": true,
    "tag": "licks her lips",
    "words": "lick",
    "sec": 2.0,
@@ -2047,7 +2047,7 @@
    }
   },
   {
-   "name": "Tongue side to side",
+   "name": "Tongue side to side", "adult": true,
    "tag": "waggles her tongue",
    "words": "tongue.*(side to side|both|around)|(wag|waggle|wiggle|flick)s?.*tongue",
    "sec": 2.6,
