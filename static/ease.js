@@ -10,13 +10,14 @@ const smiling=/teas|flirt|play|smug|proud|misch|sly|smirk|amus|wink|chuckl|giggl
 export const kept=text=>{const t=(String(text||'').match(/\[[^\]]*\]/g)||[]).find(x=>!/sigh|gasp|breath|groan/i.test(x));return t&&smiling.test(t)?.6:0};
 export class Ease{
   constructor(){this.level=0;this.want=0;this.peak=.05;this.jaw=this.round=this.wide=0;this.s=this.v=0}
-  line(text){this.want=kept(text)}
+  // first: the first answer of a chat. Nothing of a smile before it, whatever its tag; a line that begins with a laugh may smile as the laugh sounds
+  line(text,first){this.want=first?0:kept(text);this.glee=/^\s*\[[^\]]*(laugh|chuckl|giggl|cackl)/i.test(text||'')}
   held(a,rest){let c=0;for(let i=0;i<K;i++)c+=M.D[i]*(a[i]-(rest?M.Z[i]:0));return c}
   add(a,k){for(let i=0;i<K;i++)a[i]+=k*M.smile[i]}
   // her resting faces: no smile laid over them
   rest(a,mode,dt,part=1){const to=mode==='voice'?this.want:0;if(mode==='idle'||mode==='listen')this.want=0;this.level+=(to-this.level)*(1-Math.exp(-dt*(to<this.level?6.5:1.6)));const q=(1-this.level)*part;if(q<.002)return;const c=this.held(a,true);this.add(a,-q*(Math.max(c,0)+REST));for(let i=K;i<K+29;i++)a[i]*=1-q}
-  // the first words of a chat start from a neutral mouth, also where the line's own film opens on a smile; the line has its own face back after a second. Not on a line that is a smile by its tag
-  open(a,t){if(this.want||t>1.1)return;const q=1-soft((t-.45)/.65),c=this.held(a,true)+.35;if(c>0&&q>0)this.add(a,-q*c)}
+  // the first words of a chat start from a neutral mouth, also where the line's own film opens on a smile, and also when its tag is a smile: the line has its own face back once her first word (at `word` seconds) is out. True while it still holds
+  open(a,t,word=0){const from=this.glee?.05:Math.max(.45,word+.35),q=1-soft((t-from)/.65);if(q<=0)return false;const c=this.held(a,true)+.35;if(c>0)this.add(a,-q*c);return true}
   // one face passes into the next: the smile's share of the step is taken out of it and leaves by itself
   split(x,v){this.s=this.held(x);this.v=Math.max(-3,Math.min(3,this.held(v)));this.add(x,-this.s);this.add(v,-this.held(v))}
   left(a,t){if(t<LEAVE){const r=1-t/LEAVE;this.add(a,this.s*(1-soft(t/LEAVE))+this.v*t*r*r)}}
