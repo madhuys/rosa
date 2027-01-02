@@ -7,9 +7,16 @@ const ASK={mic:['Let Rosa hear you?','Your words show on the page as you speak. 
 const kept=(k,v)=>{try{return v?localStorage.setItem(k,v):localStorage.getItem(k)}catch{return null}};
 export function may(what){if(kept('rosa-may-'+what))return Promise.resolve(true);const d=document.querySelector('#may'),[h,...t]=ASK[what];d.querySelector('h2').textContent=h;d.querySelector('div').replaceChildren(...t.map(x=>{const p=document.createElement('p');p.textContent=x;return p}));d.returnValue='';d.showModal();
   return new Promise(ok=>d.addEventListener('close',()=>{const yes=d.returnValue==='yes';if(yes)kept('rosa-may-'+what,'1');ok(yes)},{once:true}))}
+import {kindOf} from './openers.js';
 // how loud it is right now, 0 to 1
 const meter=(ac,stream)=>{const a=ac.createAnalyser(),b=new Float32Array(1024),s=ac.createMediaStreamSource(stream);a.fftSize=1024;s.connect(a);return{now:()=>{a.getFloatTimeDomainData(b);let q=0;for(const x of b)q+=x*x;return Math.sqrt(q/b.length)},end:()=>s.disconnect()}};
 const Live=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition,NOT_HERE=['network','service-not-allowed','language-not-supported'];
+// what is plainly a finished sentence: a greeting, a compliment, a piece of news or a question of four words and more
+const whole=q=>{const k=kindOf(q);return!!k&&k!=='neutral'&&(k!=='question'||q.split(/\s+/).length>3)};
+// how long no new word may come before the question counts as finished. The browser itself waits one to two seconds; a sentence left hanging ("and", "my", a comma) gets the longer wait
+export const pause=q=>/(?:^|\s)(?:and|but|or|so|because|if|when|that|which|who|the|an?|my|your|his|her|our|their|to|of|in|on|at|for|with|from|about|like|is|are|was|were|am|i|i'm|um+|uh+|er+|well|then|than|as)$|[,:;-]$/i.test(q)?1700:whole(q)?650:800;
+// an eighth of a second after the last new word she begins on the answer; it is used when nothing more comes
+const SOON=120;
 export class Ears{
   constructor(b,o){this.b=b;this.o=o;b.hidden=false;b.onclick=()=>this.sr?this.sr.stop():this.rec?this.rec.state==='recording'&&this.rec.stop():this.listen()}
   lit(on,live){const b=this.b;b.classList.toggle('on',on);b.classList.toggle('live',on&&!!live);b.setAttribute('aria-pressed',on);b.title=on?'Done speaking':'Speak your question';b.setAttribute('aria-label',b.title)}
@@ -17,15 +24,18 @@ export class Ears{
   // the browser's own live speech to text: words come while you speak, and it ends by itself when you stop
   live(){const {o}=this,r=this.sr=new Live();let q='',bad='';r.lang=navigator.language||'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
     const long=setTimeout(()=>{if(!q){this.deaf=true;r.abort()}},12000);   // on some phones it starts and never hears: next time the recorder is used
-    r.onresult=e=>{q=Array.from(e.results,x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();o.show(q)};r.onerror=e=>bad=e.error;
-    r.onend=()=>{clearTimeout(long);this.sr=null;this.lit(false);o.show('');o.say('');if(q){o.ask(q);return}if(NOT_HERE.includes(bad)){this.deaf=true;if(o.hear){this.record();return}}
+    let rest,soon,end;const over=()=>{if(this.sr!==r)return;r.stop();r.onend()};   // she does not wait for the browser to say that it has stopped: that took up to .3 s
+    r.onresult=e=>{const now=Array.from(e.results,x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();if(now!==q){q=now;clearTimeout(rest);clearTimeout(soon);o.drop?.();if(q){rest=setTimeout(over,pause(q));if(pause(q)<1000)soon=setTimeout(()=>o.early?.(q),SOON)}}o.show(q)};r.onerror=e=>bad=e.error;
+    r.onend=()=>{if(this.sr!==r)return;clearTimeout(long);clearTimeout(rest);clearTimeout(soon);clearTimeout(end);this.sr=null;this.lit(false);o.show('');o.say('');if(q){o.ask(q);return}if(NOT_HERE.includes(bad)){this.deaf=true;if(o.hear){this.record();return}}
       o.idle();o.say(bad==='not-allowed'?why('microphone',{name:'NotAllowedError'}):bad==='audio-capture'?why('microphone',{name:'NotFoundError'}):NOT_HERE.includes(bad)?'This browser cannot turn speech into words. Type your question.':'I did not hear you. Try again.')};
     this.lit(true,true);o.start();o.say('Speak, she is listening');try{r.start()}catch{bad='network';r.onend()}}
-  // the recorder, where the browser has none. It stops by itself: a second of quiet after your words, eight seconds with none, or a minute
+  // the recorder, where the browser has none. It stops by itself: three quarters of a second of quiet after your words, eight seconds with none, or a minute
   async record(){const {b,o}=this;if(this.wait||!o.free())return;this.wait=true;let s;try{if(!navigator.mediaDevices)throw{name:'NotAllowedError'};s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){o.idle();o.say(why('microphone',e));return}finally{this.wait=false}
-    const ac=o.audio(),m=meter(ac,s),kind=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(k=>MediaRecorder.isTypeSupported(k)),r=this.rec=new MediaRecorder(s,kind?{mimeType:kind,audioBitsPerSecond:32000}:{}),bits=[];let t0=performance.now(),spoke=0,quiet=1,last=t0;
-    r.ondataavailable=e=>e.data.size&&bits.push(e.data);const look=setInterval(()=>{const t=performance.now(),v=m.now();quiet=Math.min(quiet*1.02,Math.max(v,.0015));b.style.setProperty('--loud',Math.min(1,v*9).toFixed(2));if(v>Math.max(.012,quiet*3.2)){last=t;if(t-t0>250)spoke+=60}if((spoke>180&&t-last>1000)||(spoke<=180&&t-t0>8000)||t-t0>60000)r.stop()},60);
-    r.onstop=async()=>{clearInterval(look);m.end();s.getTracks().forEach(t=>t.stop());this.rec=null;this.lit(false);if(spoke<=180){o.idle();o.say('I did not hear you. Try again.');return}b.disabled=true;o.say('She is listening back');try{const q=await o.hear(new Blob(bits,{type:r.mimeType}));o.say('');if(q)o.ask(q);else{o.idle();o.say('I did not catch that. Try again.')}}catch(e){o.idle();o.say(e.message)}finally{b.disabled=false}};
+    const ac=o.audio(),m=meter(ac,s),kind=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(k=>MediaRecorder.isTypeSupported(k)),r=this.rec=new MediaRecorder(s,kind?{mimeType:kind,audioBitsPerSecond:32000}:{}),bits=[];let t0=performance.now(),spoke=0,quiet=1,last=t0,tried=0,said=null;
+    // what he has said so far is written down in the first pause; when nothing more comes, those are his words and she has lost no time
+    const write=()=>{tried=last;const at=last,me=said={at,q:null};r.requestData();setTimeout(()=>{me.p=o.hear(new Blob(bits,{type:r.mimeType})).then(q=>{me.q=q;if(said===me&&last===at&&q)o.early?.(q);return q})},30);setTimeout(()=>me.p?.catch(()=>{}),31)};
+    r.ondataavailable=e=>e.data.size&&bits.push(e.data);const look=setInterval(()=>{const t=performance.now(),v=m.now();quiet=Math.min(quiet*1.02,Math.max(v,.0015));b.style.setProperty('--loud',Math.min(1,v*9).toFixed(2));if(v>Math.max(.012,quiet*3.2)){last=t;if(t-t0>250)spoke+=60}if(spoke>180&&t-last>300&&tried!==last&&r.state==='recording')write();if((spoke>180&&t-last>750)||(spoke<=180&&t-t0>8000)||t-t0>60000)r.stop()},60);
+    r.onstop=async()=>{clearInterval(look);m.end();s.getTracks().forEach(t=>t.stop());this.rec=null;this.lit(false);if(spoke<=180){o.idle();o.say('I did not hear you. Try again.');return}b.disabled=true;o.say('She is listening back');try{const q=said?.p&&said.at===last&&await said.p.catch(()=>'')||await o.hear(new Blob(bits,{type:r.mimeType}));o.say('');if(q)o.ask(q);else{o.idle();o.say('I did not catch that. Try again.')}}catch(e){o.idle();o.say(e.message)}finally{b.disabled=false}};
     this.lit(true);o.start();o.say('Speak, she is listening');r.start(250)}
 }
 // Is a picture worth sending with this question? The words, the view and the time are looked at here, for nothing; when in doubt it goes.
